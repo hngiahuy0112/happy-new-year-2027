@@ -1,0 +1,16 @@
+# QA & môi trường tạm
+.qa-deps/
+tools/qa/screens/
+tools/qa/decor/_test.*
+__pycache__/
+*.pyc
+
+# Bản thu trung gian (tái tạo bằng generator)
+tools/music/*.wav
+tools/music/render.log
+
+# Hệ điều hành / trình soạn thảo
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050714">
+  <meta name="robots" content="noindex">
+  <title>Lạc mất rồi — Happy New Year 2027</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px;
+      color: #fff7ea; font-family: "Be Vietnam Pro", system-ui, sans-serif; text-align: center;
+      background:
+        radial-gradient(70% 60% at 50% 28%, rgba(255, 194, 125, .15), transparent 68%),
+        radial-gradient(60% 60% at 84% 8%, rgba(118, 86, 202, .3), transparent 70%),
+        linear-gradient(165deg, #060818 0%, #0d0e2c 46%, #25122f 100%);
+      overflow: hidden;
+    }
+    .stars {
+      position: fixed; inset: 0; pointer-events: none; opacity: .7;
+      background-image:
+        radial-gradient(1.7px 1.7px at 14% 22%, #fff3d8, transparent),
+        radial-gradient(1.3px 1.3px at 80% 16%, #ffe5b2, transparent),
+        radial-gradient(1.4px 1.4px at 68% 36%, #fff, transparent),
+        radial-gradient(1.6px 1.6px at 28% 76%, #ffe7b3, transparent),
+        radial-gradient(1.4px 1.4px at 86% 80%, #ffd6c2, transparent);
+    }
+    .card {
+      position: relative; max-width: 620px; padding: clamp(30px, 6vw, 56px);
+      border: 1px solid rgba(244, 207, 135, .25); border-radius: 28px;
+      background: radial-gradient(100% 80% at 50% 0%, rgba(105, 77, 55, .24), transparent 62%),
+        linear-gradient(160deg, rgba(21, 22, 55, .86), rgba(8, 9, 26, .9));
+      box-shadow: 0 40px 100px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .08);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    }
+    .badge { width: 86px; height: 86px; margin: 0 auto 18px; }
+    .eyebrow { margin: 0 0 12px; color: #f4cf87; font-size: 10px; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; }
+    h1 { margin: 0 0 16px; font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: clamp(2.4rem, 7vw, 3.8rem); line-height: 1.02; }
+    h1 em { color: #f4cf87; font-style: italic; }
+    p { max-width: 420px; margin: 0 auto 28px; color: rgba(255, 247, 234, .7); font-size: .9rem; line-height: 1.8; }
+    a {
+      display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 26px;
+      border: 1px solid rgba(255, 240, 211, .65); border-radius: 999px;
+      background: linear-gradient(120deg, #fff0cf 0%, #f3cf8b 40%, #e1b166 72%, #f6d79f 100%);
+      color: #1b1424; font-size: .86rem; font-weight: 600; text-decoration: none;
+      box-shadow: 0 14px 38px rgba(222, 171, 88, .28), inset 0 1px 0 rgba(255, 255, 255, .6);
+      transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease;
+    }
+    a:hover { transform: translateY(-2px); box-shadow: 0 18px 46px rgba(222, 171, 88, .36), inset 0 1px 0 rgba(255, 255, 255, .68); }
+    a:focus-visible { outline: 2px solid #ffe7b3; outline-offset: 4px; }
+    .foot { margin-top: 26px; color: rgba(255, 247, 234, .35); font-size: 9px; letter-spacing: .17em; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <main class="card">
+    <img class="badge" src="assets/images/decor/celestial-badge.svg" alt="">
+    <p class="eyebrow">Lạc giữa bầu trời 2027</p>
+    <h1>Trang này <em>không có ở đây</em></h1>
+    <p>Có lẽ liên kết đã bị gõ nhầm, hoặc một vì sao đã trôi đi mất. Đừng lo — món quà năm mới vẫn đang chờ bạn ở phía bên kia.</p>
+    <a href="./">Về lại thiệp Happy New Year 2027 <span aria-hidden="true">✦</span></a>
+    <p class="foot">A little wish · 01 · 01 · 2027</p>
+  </main>
+</body>
+</html>

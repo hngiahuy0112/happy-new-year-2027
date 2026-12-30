@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 440" width="200" height="440" role="img" aria-labelledby="title alt">
+  <title>Đèn lồng vàng</title>
+  <desc>Đèn lồng treo thân đỏ rượu vang với khung vàng, hoa văn ngôi sao và tua rua.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="48%" r="50%">
+      <stop offset="0" stop-color="#ffd58a" stop-opacity=".52"/>
+      <stop offset=".5" stop-color="#f4b86a" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#f4b86a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3d0"/>
+      <stop offset=".28" stop-color="#f6d38f"/>
+      <stop offset=".58" stop-color="#dba757"/>
+      <stop offset=".82" stop-color="#f4cb80"/>
+      <stop offset="1" stop-color="#b27634"/>
+    </linearGradient>
+    <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c18a43"/>
+      <stop offset=".32" stop-color="#fff0c7"/>
+      <stop offset=".62" stop-color="#eec47c"/>
+      <stop offset="1" stop-color="#a96c2e"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b73d58"/>
+      <stop offset=".32" stop-color="#7c1e3a"/>
+      <stop offset=".62" stop-color="#5a122c"/>
+      <stop offset=".84" stop-color="#8d2843"/>
+      <stop offset="1" stop-color="#3d0c21"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="34%" cy="28%" r="65%">
+      <stop offset="0" stop-color="#fff2d6" stop-opacity=".56"/>
+      <stop offset=".35" stop-color="#ffcf8e" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ffcf8e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bulb" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#fff7dc" stop-opacity=".95"/>
+      <stop offset=".5" stop-color="#ffd78e" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffb45d" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <ellipse cx="100" cy="184" rx="96" ry="130" fill="url(#glow)"/>
+  <circle cx="100" cy="178" r="108" fill="url(#bulb)" opacity=".5" filter="url(#soft)"/>
+
+  <!-- dây treo -->
+  <path d="M100 0 C100 22 99 40 100 58" fill="none" stroke="url(#goldH)" stroke-width="2.2"/>
+  <ellipse cx="100" cy="62" rx="8.5" ry="8.5" fill="none" stroke="url(#gold)" stroke-width="3"/>
+  <path d="M100 70 L100 80" stroke="url(#goldH)" stroke-width="3"/>
+
+  <!-- nắp trên -->
+  <rect x="68" y="79" width="64" height="15" rx="6" fill="url(#gold)"/>
+  <rect x="74" y="75" width="52" height="8" rx="4" fill="#fff1c8" opacity=".65"/>
+  <path d="M72 88 C86 98 114 98 128 88" fill="none" stroke="#7a4a22" stroke-opacity=".45" stroke-width="2"/>
+
+  <!-- thân đèn -->
+  <path d="M64 92 C38 108 29 145 30 181 C31 225 52 252 100 259 C148 252 169 225 170 181 C171 145 162 108 136 92 Z" fill="url(#glass)" stroke="url(#gold)" stroke-width="2.6"/>
+  <path d="M64 92 C38 108 29 145 30 181 C31 225 52 252 100 259 C148 252 169 225 170 181 C171 145 162 108 136 92 Z" fill="url(#shine)"/>
+
+  <!-- khung nan -->
+  <g fill="none" stroke="url(#goldH)" stroke-linecap="round">
+    <path d="M74 93 C58 124 55 222 80 256" stroke-width="2" opacity=".7"/>
+    <path d="M88 93 C80 132 80 218 91 258" stroke-width="1.5" opacity=".55"/>
+    <path d="M100 93 L100 259" stroke-width="1.6" opacity=".65"/>
+    <path d="M112 93 C120 132 120 218 109 258" stroke-width="1.5" opacity=".55"/>
+    <path d="M126 93 C142 124 145 222 120 256" stroke-width="2" opacity=".7"/>
+    <path d="M36 156 C62 143 138 143 164 156" stroke-width="1.6" opacity=".6"/>
+    <path d="M32 208 C60 222 140 222 168 208" stroke-width="1.6" opacity=".6"/>
+    <path d="M48 234 C72 245 128 245 152 234" stroke-width="1.2" opacity=".45"/>
+  </g>
+
+  <!-- hoạ tiết hoa mai / sao giữa đèn -->
+  <g transform="translate(100 177)">
+    <circle r="28" fill="#4a1027" stroke="url(#goldH)" stroke-width="2"/>
+    <circle r="23" fill="none" stroke="#f4cf87" stroke-opacity=".38" stroke-width=".9" stroke-dasharray="1 5"/>
+    <g fill="url(#goldH)">
+      <path d="M0 -19 C2.4 -7 6.3 -3 18 0 C6.3 3 2.4 7 0 19 C-2.4 7 -6.3 3 -18 0 C-6.3 -3 -2.4 -7 0 -19Z"/>
+      <path d="M0 -19 C2.4 -7 6.3 -3 18 0 C6.3 3 2.4 7 0 19 C-2.4 7 -6.3 3 -18 0 C-6.3 -3 -2.4 -7 0 -19Z" transform="rotate(45) scale(.62)" opacity=".85"/>
+    </g>
+    <circle r="3.4" fill="#fff6da"/>
+  </g>
+
+  <!-- hoa văn nhỏ hai bên -->
+  <g fill="#f9d998" opacity=".82">
+    <circle cx="54" cy="133" r="2"/><circle cx="146" cy="133" r="2"/>
+    <path d="M54 126 C55 129 56 130 59 131 C56 132 55 133 54 136 C53 133 52 132 49 131 C52 130 53 129 54 126Z"/>
+    <path d="M146 126 C147 129 148 130 151 131 C148 132 147 133 146 136 C145 133 144 132 141 131 C144 130 145 129 146 126Z"/>
+  </g>
+
+  <!-- đáy đèn -->
+  <rect x="68" y="254" width="64" height="14" rx="6" fill="url(#gold)"/>
+  <rect x="74" y="258" width="52" height="7" rx="3.5" fill="#fff1c8" opacity=".55"/>
+  <path d="M88 271 L112 271 L108 280 L92 280 Z" fill="#b87c39"/>
+  <circle cx="100" cy="286" r="6.5" fill="url(#gold)"/>
+  <path d="M100 292 L100 310" stroke="url(#goldH)" stroke-width="2.4"/>
+
+  <!-- tua rua -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M91 312 C83 344 81 380 82 416" stroke="#e9b86c" stroke-width="2.4"/>
+    <path d="M95 312 C91 348 90 384 91 424" stroke="#ffdfa2" stroke-width="2"/>
+    <path d="M100 312 C100 350 100 388 100 430" stroke="#f2c878" stroke-width="2.6"/>
+    <path d="M105 312 C109 348 111 384 110 424" stroke="#ffdfa2" stroke-width="2"/>
+    <path d="M109 312 C117 344 119 380 118 416" stroke="#e9b86c" stroke-width="2.4"/>
+    <path d="M87 322 C78 348 74 372 73 396" stroke="#a85a3f" stroke-width="1.4" opacity=".8"/>
+    <path d="M113 322 C122 348 126 372 127 396" stroke="#a85a3f" stroke-width="1.4" opacity=".8"/>
+  </g>
+  <g fill="#f8d48e">
+    <circle cx="91" cy="312" r="2.5"/><circle cx="100" cy="312" r="2.7"/><circle cx="109" cy="312" r="2.5"/>
+    <path d="M84 330 C92 334 108 334 116 330 L116 338 C108 342 92 342 84 338 Z" fill="#d99c4d"/>
+    <circle cx="82" cy="416" r="2.2"/><circle cx="90" cy="424" r="2"/><circle cx="100" cy="430" r="2.5"/><circle cx="110" cy="424" r="2"/><circle cx="118" cy="416" r="2.2"/>
+  </g>
+</svg>

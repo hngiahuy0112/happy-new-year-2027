@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hngiahuy0112.github.io/happy-new-year-2027/sitemap.xml

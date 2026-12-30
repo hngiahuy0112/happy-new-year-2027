@@ -1,0 +1,27 @@
+{
+  "title": "Mùa của những khởi đầu",
+  "titleEn": "Season of Beginnings",
+  "artist": "A little wish · Original Score",
+  "album": "Happy New Year 2027",
+  "bpm": 100.0,
+  "key": "D major",
+  "timeSignature": "4/4",
+  "bars": 32,
+  "form": [
+    "intro (4 bars)",
+    "theme A (8 bars)",
+    "chorus B (8 bars)",
+    "bridge (4 bars)",
+    "finale A' (8 bars)",
+    "outro tail (3.2 s)"
+  ],
+  "durationSeconds": 80.0,
+  "format": "MP3",
+  "bitrateKbps": 192,
+  "sampleRateHz": 44100,
+  "channels": 2,
+  "loopable": true,
+  "license": "Original composition & recording, created for this project; no third-party samples.",
+  "composer": "Sáng tác & tổng hợp gốc cho dự án Happy New Year 2027 (NumPy synthesis)",
+  "description": "Một bản instrumental ấm áp, rực rỡ với piano mềm, hộp nhạc, glockenspiel, pad dây, bass dịu và nhịp lễ hội tiết chế. Cấu trúc intro – A – B – bridge – A' – kết lắng, dài 80 giây và lặp lại mượt mà."
+}

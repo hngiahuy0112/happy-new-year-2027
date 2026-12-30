@@ -1,0 +1,26 @@
+{
+  "name": "A little wish · Happy New Year 2027",
+  "short_name": "NY 2027",
+  "description": "Một món quà nhỏ gửi đến bạn nhân dịp năm mới 2027: lá thư, âm nhạc, những vì sao và lời chúc an yên.",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050714",
+  "theme_color": "#050714",
+  "icons": [
+    {
+      "src": "assets/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

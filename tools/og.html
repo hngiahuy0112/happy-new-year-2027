@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  .og {
+    position: relative; width: 1200px; height: 630px; overflow: hidden;
+    background:
+      radial-gradient(78% 70% at 50% 32%, rgba(255, 196, 125, .16), transparent 65%),
+      radial-gradient(60% 70% at 88% 10%, rgba(118, 86, 202, .34), transparent 70%),
+      radial-gradient(52% 62% at 8% 18%, rgba(238, 117, 140, .17), transparent 72%),
+      linear-gradient(170deg, #070a22 0%, #121338 42%, #21132f 76%, #150e24 100%);
+    color: #fff7ea; font-family: "Be Vietnam Pro", sans-serif; text-align: center;
+  }
+  .og::before {
+    content: ""; position: absolute; inset: 18px; border: 1px solid rgba(244, 207, 135, .26); border-radius: 28px; pointer-events: none; z-index: 4;
+  }
+  .og::after {
+    content: ""; position: absolute; inset: 0; background: url("../assets/images/noise.png") repeat; background-size: 160px 160px; opacity: .05; mix-blend-mode: soft-light; pointer-events: none; z-index: 3;
+  }
+  .stars {
+    position: absolute; inset: 0; z-index: 1; opacity: .75;
+    background-image:
+      radial-gradient(1.8px 1.8px at 12% 16%, #fff3d8, transparent),
+      radial-gradient(1.5px 1.5px at 28% 8%, #ffe7b3, transparent),
+      radial-gradient(1.4px 1.4px at 70% 10%, #fff, transparent),
+      radial-gradient(1.8px 1.8px at 86% 26%, #ffe5b2, transparent),
+      radial-gradient(1.4px 1.4px at 48% 22%, #fff, transparent),
+      radial-gradient(1.6px 1.6px at 36% 58%, #ffe7b3, transparent),
+      radial-gradient(1.5px 1.5px at 78% 62%, #fff, transparent),
+      radial-gradient(1.8px 1.8px at 92% 80%, #ffe7b3, transparent),
+      radial-gradient(1.5px 1.5px at 21% 82%, #ffd6c2, transparent),
+      radial-gradient(1.3px 1.3px at 60% 76%, #fff, transparent),
+      radial-gradient(1.3px 1.3px at 6% 46%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 54% 42%, #ffe7b3, transparent);
+  }
+  .aurora { position: absolute; z-index: 1; border-radius: 50%; pointer-events: none; }
+  .aurora-a { top: -240px; left: -160px; width: 760px; height: 620px; background: radial-gradient(closest-side, rgba(96, 74, 198, .42), transparent 72%); }
+  .aurora-b { bottom: -280px; right: -160px; width: 760px; height: 600px; background: radial-gradient(closest-side, rgba(244, 160, 110, .24), transparent 72%); }
+  .branch-left { position: absolute; left: -40px; top: -64px; width: 330px; z-index: 2; opacity: .94; filter: drop-shadow(0 18px 24px rgba(0,0,0,.3)); }
+  .branch-right { position: absolute; right: -48px; bottom: -84px; width: 295px; z-index: 2; opacity: .92; transform: rotate(-5deg); filter: drop-shadow(0 18px 24px rgba(0,0,0,.3)); }
+  .lantern { position: absolute; right: 76px; top: -34px; width: 88px; z-index: 2; filter: drop-shadow(0 14px 24px rgba(0,0,0,.35)); }
+  .moon { position: absolute; left: 232px; top: 94px; width: 52px; height: 52px; border-radius: 50%; z-index: 1; background: radial-gradient(circle at 36% 32%, #fffbef, #ffeac2 46%, #e7bf86 82%, #cf9e63 100%); box-shadow: 0 0 30px rgba(255, 228, 176, .5), 0 0 80px rgba(255, 205, 130, .24); opacity: .9; }
+  .content { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 24px; }
+  .badge { width: 82px; height: 82px; filter: drop-shadow(0 0 22px rgba(244, 207, 135, .28)); }
+  .eyebrow { display: flex; align-items: center; gap: 12px; color: #f4cf87; font-size: 12px; font-weight: 500; letter-spacing: .38em; text-transform: uppercase; margin-top: 4px; }
+  .eyebrow svg { width: 11px; height: 11px; }
+  .title-script {
+    margin-top: 9px; padding-right: .07em; font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600;
+    font-size: 118px; line-height: .9; letter-spacing: -.022em;
+    background: linear-gradient(105deg, #e8ba72 0%, #fff5e0 20%, #f3cf8e 40%, #fff9ed 56%, #e8bb74 74%, #f9e4ba 90%, #e8ba72 100%);
+    background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 20px rgba(244, 207, 135, .24));
+  }
+  .title-year {
+    font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 226px; line-height: .78; letter-spacing: -.04em; margin-top: 2px;
+    background: linear-gradient(180deg, #fff9ec 0%, #ffe4b0 34%, #e8b56b 68%, #c18b44 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 30px rgba(244, 207, 135, .24)) drop-shadow(0 10px 24px rgba(0, 0, 0, .34));
+  }
+  .tagline { margin-top: 17px; color: rgba(255, 247, 234, .82); font-size: 20px; font-weight: 400; letter-spacing: .012em; }
+  .bottom { position: absolute; left: 56px; right: 56px; bottom: 32px; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: rgba(255, 247, 234, .5); font-size: 12px; letter-spacing: .13em; text-transform: uppercase; }
+  .bottom .dot { display: inline-block; width: 4px; height: 4px; margin: 0 8px 2px; border-radius: 50%; background: #f4cf87; box-shadow: 0 0 8px rgba(244, 207, 135, .7); }
+  .bottom strong { color: rgba(255, 231, 179, .82); font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="og">
+    <div class="stars"></div>
+    <div class="aurora aurora-a"></div>
+    <div class="aurora aurora-b"></div>
+    <div class="moon"></div>
+    <img class="branch-left" src="../assets/images/decor/apricot-branch-left.svg" alt="">
+    <img class="branch-right" src="../assets/images/decor/apricot-branch-right.svg" alt="">
+    <img class="lantern" src="../assets/images/decor/lantern-gold.svg" alt="">
+    <div class="content">
+      <img class="badge" src="../assets/images/decor/celestial-badge.svg" alt="">
+      <div class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="#f4cf87"><path d="M12 1.6c.6 6.05 4.35 9.8 10.4 10.4-6.05.6-9.8 4.35-10.4 10.4C11.4 16.35 7.65 12.6 1.6 12 7.65 11.4 11.4 7.65 12 1.6Z"/></svg>
+        <span>A little wish for you</span>
+        <svg viewBox="0 0 24 24" fill="#f4cf87"><path d="M12 1.6c.6 6.05 4.35 9.8 10.4 10.4-6.05.6-9.8 4.35-10.4 10.4C11.4 16.35 7.65 12.6 1.6 12 7.65 11.4 11.4 7.65 12 1.6Z"/></svg>
+      </div>
+      <div class="title-script">Happy New Year</div>
+      <div class="title-year">2027</div>
+      <div class="tagline">Một món quà nhỏ gửi đến bạn — kèm nhạc nền &amp; những vì sao</div>
+    </div>
+    <div class="bottom">
+      <span><strong>A little wish</strong><span class="dot"></span>01 · 01 · 2027</span>
+      <span>hngiahuy0112.github.io/happy-new-year-2027</span>
+    </div>
+  </div>
+</body>
+</html>

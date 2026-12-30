@@ -1,0 +1,532 @@
+[
+  {
+    "name": "desktop tải được trang",
+    "pass": true,
+    "detail": "200"
+  },
+  {
+    "name": "màn mở có tiêu đề Happy New Year 2027",
+    "pass": true,
+    "detail": "Happy New Year 2027"
+  },
+  {
+    "name": "page bị inert khi còn ở màn mở",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "audio chưa tự phát khi chưa có cử chỉ",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "màn mở không tràn ngang",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "tất cả hình ảnh hiển thị đầy đủ",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "name": "nhạc tự phát sau khi chạm mở thiệp",
+    "pass": true,
+    "detail": "4.078516"
+  },
+  {
+    "name": "âm lượng fade lên mức nghe",
+    "pass": true,
+    "detail": "0.72"
+  },
+  {
+    "name": "màn mở đã ẩn",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "nội dung chính đã bỏ inert",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "focus chuyển vào tiêu đề hero",
+    "pass": true,
+    "detail": "hero-title"
+  },
+  {
+    "name": "body chuyển sang trạng thái mở",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "tiêu đề hero đúng",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "bầu trời sao canvas có vẽ",
+    "pass": true,
+    "detail": "14"
+  },
+  {
+    "name": "pháo hoa/confetti canvas có vẽ",
+    "pass": true,
+    "detail": "103"
+  },
+  {
+    "name": "đếm ngược khớp ngày/giờ/phút hiện tại",
+    "pass": true,
+    "detail": "{'days': 1, 'hours': 0, 'minutes': 49, 'seconds': 12, 'text': {'d': '01', 'h': '00', 'm': '49', 's': '12'}, 'label': 'Còn lại trước thềm năm mới', 'aria': 'Còn 1 ngày 0 giờ 49 phút 12 giây nữa là đến năm mới 2027'}"
+  },
+  {
+    "name": "đếm ngược có nhãn trợ năng",
+    "pass": true,
+    "detail": "Còn 1 ngày 0 giờ 49 phút 12 giây nữa là đến năm mới 2027"
+  },
+  {
+    "name": "bấm nút nhạc thì tạm dừng",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "aria-pressed=false khi tạm dừng",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "trạng thái nhãn 'Nhạc nền'",
+    "pass": true,
+    "detail": "NHẠC NỀN"
+  },
+  {
+    "name": "bấm lại thì nhạc tiếp tục",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "aria-pressed=true khi đang phát",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "trạng thái nhãn 'Đang phát'",
+    "pass": true,
+    "detail": "ĐANG PHÁT"
+  },
+  {
+    "name": "lá thư reveal khi cuộn tới",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "không có Web Share API thì dùng fallback",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "heroShare sao chép đúng URL hiện tại",
+    "pass": true,
+    "detail": "'http://127.0.0.1:8765/' vs 'http://127.0.0.1:8765/'"
+  },
+  {
+    "name": "toast xuất hiện sau khi sao chép",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "nút Sao chép trong khối chia sẻ hoạt động",
+    "pass": true,
+    "detail": "http://127.0.0.1:8765/"
+  },
+  {
+    "name": "nút Sao chép đổi nhãn xác nhận",
+    "pass": true,
+    "detail": "Đã sao chép"
+  },
+  {
+    "name": "shareUrl hiển thị đúng URL",
+    "pass": true,
+    "detail": "http://127.0.0.1:8765/"
+  },
+  {
+    "name": "dialog mở bằng showModal",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "focus ban đầu vào ô Gửi đến",
+    "pass": true,
+    "detail": "toInput"
+  },
+  {
+    "name": "giá trị mặc định của ô Gửi đến là rỗng",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "textarea điền sẵn lời chúc mặc định",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "bộ đếm ký tự cập nhật",
+    "pass": true,
+    "detail": "121/420"
+  },
+  {
+    "name": "nút dùng lời chúc mặc định hoạt động",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "dialog đóng sau khi lưu",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "URL có tham số to/from",
+    "pass": true,
+    "detail": "{'to': ['Minh Anh'], 'from': ['Gia'], 'm': ['Q2jDumMgTWluaCBBbmggbeG7mXQgbsSDbSAyMDI3IHRo4bqtdCBy4buxYyBy4buhISDwn46JCgpNb25nIG3hu41pIMSRaeG7gXUgxJHhurlwIMSR4bq9IHPhur0gxJHhur9uIHbhu5tpIGLhuqFuLCB2w6AgbeG7l2kgbmfDoHkgxJHhu4F1IGPDsyBt4buZdCBsw70gZG8gxJHhu4MgbeG7iW0gY8aw4budaS4']}"
+  },
+  {
+    "name": "URL có tham số m đã mã hoá",
+    "pass": true,
+    "detail": "['Q2jDumMgTWluaCBBbmggbeG7mXQgbsSDbSAyMDI3IHRo4bqtdCBy4buxYyBy4buhISDwn46JCgpNb25nIG3hu41pIMSRaeG7gXUgxJHhurlwIMSR4bq9IHPhur0gxJHhur9uIHbhu5tpIGLhuqFuLCB2w6AgbeG7l2kgbmfDoHkgxJHhu4F1IGPDsyBt4buZdCBsw70gZG8gxJHhu4MgbeG7iW0gY8aw4budaS4']"
+  },
+  {
+    "name": "hero cập nhật tên người nhận",
+    "pass": true,
+    "detail": "Gửi Minh Anh"
+  },
+  {
+    "name": "hero cập nhật tên người gửi",
+    "pass": true,
+    "detail": "Gia"
+  },
+  {
+    "name": "tiêu đề tab cập nhật",
+    "pass": true,
+    "detail": "Happy New Year 2027 — Gửi Minh Anh"
+  },
+  {
+    "name": "lá thư cập nhật lời chúc riêng",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "emoji và đoạn văn được giữ nguyên",
+    "pass": true,
+    "detail": "2"
+  },
+  {
+    "name": "og:url cập nhật theo liên kết",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "toast xác nhận cá nhân hoá",
+    "pass": true,
+    "detail": "Thiệp đã được cá nhân hoá ✨ Giờ bạn có thể sao chép hoặc chia sẻ liên kết."
+  },
+  {
+    "name": "tự cuộn về đầu thiệp sau khi lưu",
+    "pass": true,
+    "detail": "0"
+  },
+  {
+    "name": "sao chép sau cá nhân hoá đúng URL mới",
+    "pass": true,
+    "detail": "http://127.0.0.1:8765/?to=Minh+Anh&from=Gia&m=Q2jDumMgTWluaCBBbmggbeG7mXQgbsSDbSAyMDI3IHRo4bqtdCBy4buxYyBy4buhISDwn46JCgpNb25nIG3hu41pIMSRaeG7gXUgxJHhurlwIMSR4bq9IHPhur0gxJHhur9uIHbhu5tpIGLhuqFuLCB2w6AgbeG7l2kgbmfDoHkgxJHhu4F1IGPDsyBt4buZdCBsw70gZG8gxJHhu4MgbeG7iW0gY8aw4budaS4"
+  },
+  {
+    "name": "tải lại vẫn giữ tên người nhận",
+    "pass": true,
+    "detail": "Gửi Minh Anh — từ Gia."
+  },
+  {
+    "name": "tải lại vẫn giữ người gửi",
+    "pass": true,
+    "detail": "Gửi Minh Anh — từ Gia."
+  },
+  {
+    "name": "tải lại vẫn giữ lời chúc riêng",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "lá thư xưng tên người nhận",
+    "pass": true,
+    "detail": "Gửi Minh Anh,"
+  },
+  {
+    "name": "lá thư ký tên người gửi",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "shareUrl sau reload vẫn đúng",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mọi liên kết neo nội bộ có đích",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "name": "mọi nút hiển thị đều có tên",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "name": "mọi ảnh đều có thuộc tính alt",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "name": "chỉ có một h1 hiển thị",
+    "pass": true,
+    "detail": "1"
+  },
+  {
+    "name": "không có lỗi console/tài nguyên",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "name": "Web Share API được gọi khi có hỗ trợ",
+    "pass": true,
+    "detail": "{'title': 'Happy New Year 2027', 'text': 'Một món quà nhỏ gửi đến bạn: Happy New Year 2027 ✨', 'url': 'http://127.0.0.1:8765/'}"
+  },
+  {
+    "name": "nội dung chia sẻ có tên sự kiện",
+    "pass": true,
+    "detail": "Một món quà nhỏ gửi đến bạn: Happy New Year 2027 ✨"
+  },
+  {
+    "name": "không thực thi mã độc từ tham số URL",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "không chèn thẻ HTML từ tham số to",
+    "pass": true,
+    "detail": "Gửi <img src=x onerror=\"window.__xss"
+  },
+  {
+    "name": "không có ảnh chèn ngoài ý muốn",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "không có thẻ script trong lá thư",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "nội dung chữ được hiển thị nguyên văn",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "không lỗi khi dữ liệu có ký tự đặc biệt",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "name": "tên người nhận bị giới hạn 32 ký tự",
+    "pass": true,
+    "detail": "32"
+  },
+  {
+    "name": "lời chúc bị giới hạn 420 ký tự",
+    "pass": true,
+    "detail": "420"
+  },
+  {
+    "name": "sau Giao thừa hiển thị trạng thái chúc mừng",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "sau Giao thừa nhãn đổi thành đã gõ cửa",
+    "pass": true,
+    "detail": "Năm mới 2027 đã gõ cửa"
+  },
+  {
+    "name": "sau Giao thừa các số về 00",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "aria-label chúc mừng sau Giao thừa",
+    "pass": true,
+    "detail": "Năm mới 2027 đã đến. Chúc mừng năm mới!"
+  },
+  {
+    "name": "vượt mốc Giao thừa chuyển trạng thái",
+    "pass": true,
+    "detail": "Năm mới 2027 đã gõ cửa"
+  },
+  {
+    "name": "có toast khi năm mới gõ cửa",
+    "pass": true,
+    "detail": "Năm mới 2027 đã đến! Chúc mừng năm mới ✨"
+  },
+  {
+    "name": "mobile: gate button trong màn hình",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile: gate không tràn ngang",
+    "pass": true,
+    "detail": "[390, 390]"
+  },
+  {
+    "name": "mobile: nhạc tự phát",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile: nút nhạc gọn (≤ 70px)",
+    "pass": true,
+    "detail": "52"
+  },
+  {
+    "name": "mobile: meta nhạc ẩn",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile: hero không tràn ngang",
+    "pass": true,
+    "detail": "[390, 390]"
+  },
+  {
+    "name": "mobile: CTA hero nằm trong màn hình đầu",
+    "pass": true,
+    "detail": "{'x': 59.484375, 'y': 599.265625, 'width': 271.015625, 'height': 46}"
+  },
+  {
+    "name": "mobile: dialog nằm gọn trong viewport",
+    "pass": true,
+    "detail": "{'x': 10, 'y': 33.765625, 'width': 370, 'height': 776.46875}"
+  },
+  {
+    "name": "mobile: input ≥ 16px để iOS không zoom",
+    "pass": true,
+    "detail": "16px"
+  },
+  {
+    "name": "mobile: lưu thiệp riêng thành công",
+    "pass": true,
+    "detail": "Gửi Người thương"
+  },
+  {
+    "name": "mobile: sao chép liên kết",
+    "pass": true,
+    "detail": "http://127.0.0.1:8765/?to=Ng%C6%B0%E1%BB%9Di+th%C6%B0%C6%A1ng&from=M%C3%ACnh&m=Q2jDumMgYuG6oW4gbsSDbSAyMDI3IHRo4bqtdCBuaGnhu4F1IG5p4buBbSB2dWkgdsOgIHRo4bqtdCBiw6xuaCBhbi4gSOG6uW4gZ-G6t3AgbmhhdSDhu58gbmjhu69uZyDEkWnhu4F1IHThu5F0IMSR4bq5cCBwaMOtYSB0csaw4bubYyE"
+  },
+  {
+    "name": "mobile: không có nút chính quá nhỏ",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "name": "mobile: không lỗi console/tài nguyên",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "name": "360: nút mở hiển thị trọn vẹn",
+    "pass": true,
+    "detail": "{'x': 75.21875, 'y': 425.6875, 'width': 209.546875, 'height': 50}"
+  },
+  {
+    "name": "360: gate không tràn ngang",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "360: CTA hero nằm trong màn hình",
+    "pass": true,
+    "detail": "{'x': 44.484375, 'y': 499.140625, 'width': 271.015625, 'height': 44}"
+  },
+  {
+    "name": "360: hero không tràn ngang",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "360: CTA không bị nút nhạc/hoạ tiết che",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "360: dialog không tràn ngang",
+    "pass": true,
+    "detail": "{'x': 10, 'y': 25.59375, 'width': 340, 'height': 588.796875}"
+  },
+  {
+    "name": "320: nút mở hiển thị trọn vẹn",
+    "pass": true,
+    "detail": "{'x': 55.21875, 'y': 400.25, 'width': 209.546875, 'height': 50}"
+  },
+  {
+    "name": "320: gate không tràn ngang",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "320: CTA hero nằm trong màn hình",
+    "pass": true,
+    "detail": "{'x': 24.484375, 'y': 489.140625, 'width': 271.015625, 'height': 44}"
+  },
+  {
+    "name": "320: hero không tràn ngang",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "320: CTA không bị nút nhạc/hoạ tiết che",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "320: nút nhạc tạm ẩn ở đầu trang để không che CTA",
+    "pass": true,
+    "detail": "False"
+  },
+  {
+    "name": "320: nút nhạc xuất hiện sau khi cuộn",
+    "pass": true,
+    "detail": "visible"
+  },
+  {
+    "name": "320: dialog không tràn ngang",
+    "pass": true,
+    "detail": "{'x': 10, 'y': 22.71875, 'width': 300, 'height': 522.546875}"
+  },
+  {
+    "name": "reduced motion: mở thiệp vẫn hoạt động",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "reduced motion: nội dung hero hiện rõ",
+    "pass": true,
+    "detail": "1"
+  },
+  {
+    "name": "reduced motion: không có lỗi",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "name": "tablet: không tràn ngang",
+    "pass": true,
+    "detail": "[768, 768]"
+  }
+]

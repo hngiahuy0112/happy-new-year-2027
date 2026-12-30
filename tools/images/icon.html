@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 512px; height: 512px; overflow: hidden; background: #0a0c26; }
+  .icon {
+    position: relative; width: 512px; height: 512px; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center;
+    background:
+      radial-gradient(80% 58% at 50% 34%, rgba(255, 190, 120, .2), transparent 65%),
+      radial-gradient(70% 70% at 86% 18%, rgba(140, 100, 220, .28), transparent 68%),
+      linear-gradient(155deg, #151840 0%, #0a0d2a 48%, #30122b 100%);
+    font-family: "Be Vietnam Pro", sans-serif;
+  }
+  .icon::before {
+    content: ""; position: absolute; inset: 22px; border: 1.5px solid rgba(244, 207, 135, .42); border-radius: 76px;
+  }
+  .stars {
+    position: absolute; inset: 0; opacity: .8;
+    background-image:
+      radial-gradient(2px 2px at 16% 22%, #fff3d8, transparent),
+      radial-gradient(1.6px 1.6px at 80% 16%, #ffe5b2, transparent),
+      radial-gradient(1.4px 1.4px at 70% 30%, #fff, transparent),
+      radial-gradient(1.8px 1.8px at 26% 72%, #ffe7b3, transparent),
+      radial-gradient(1.4px 1.4px at 84% 78%, #ffd6c2, transparent),
+      radial-gradient(1.2px 1.2px at 40% 12%, #fff, transparent),
+      radial-gradient(1.6px 1.6px at 90% 48%, #ffe5b2, transparent),
+      radial-gradient(1.3px 1.3px at 10% 50%, #ffedc8, transparent);
+  }
+  .glow { position: absolute; top: 52px; left: 50%; width: 330px; height: 330px; border-radius: 50%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255, 210, 140, .34), rgba(244, 207, 135, .08) 52%, transparent 72%); }
+  .star { position: relative; z-index: 2; width: 224px; height: 224px; margin-top: 58px; margin-bottom: 2px; filter: drop-shadow(0 10px 26px rgba(0,0,0,.35)); }
+  .year {
+    position: relative; z-index: 2; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 144px; line-height: .8; letter-spacing: -.04em;
+    background: linear-gradient(180deg, #fff9ec 0%, #ffe3ac 38%, #e9b66a 72%, #c8914a 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 8px 22px rgba(0,0,0,.32));
+  }
+  .caption { position: relative; z-index: 2; margin-top: 26px; color: #f4cf87; font-size: 15px; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="icon">
+    <div class="stars"></div>
+    <div class="glow"></div>
+    <svg class="star" viewBox="0 0 240 240" aria-hidden="true">
+      <defs>
+        <radialGradient id="s" cx="38%" cy="32%" r="72%">
+          <stop offset="0" stop-color="#fffaf0"/><stop offset=".42" stop-color="#ffe3ac"/><stop offset=".8" stop-color="#e7b568"/><stop offset="1" stop-color="#b97f38"/>
+        </radialGradient>
+        <radialGradient id="h" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#ffe9b8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="120" cy="120" r="118" fill="url(#h)"/>
+      <circle cx="120" cy="120" r="106" fill="none" stroke="#f4cf87" stroke-opacity=".6" stroke-width="1.6"/>
+      <circle cx="120" cy="120" r="95" fill="none" stroke="#f4cf87" stroke-opacity=".38" stroke-width="1" stroke-dasharray="2 7"/>
+      <g transform="rotate(0 120 120)">
+        <path d="M120 45 C126 90 142 106 187 112 C142 118 126 134 120 179 C114 134 98 118 53 112 C98 106 114 90 120 45Z" fill="url(#s)"/>
+        <path d="M120 45 C126 90 142 106 187 112 C142 118 126 134 120 179 C114 134 98 118 53 112 C98 106 114 90 120 45Z" transform="rotate(45 120 120) scale(.62)" transform-origin="120 120" fill="url(#s)" opacity=".85"/>
+        <circle cx="120" cy="112" r="7" fill="#fffaf0"/>
+      </g>
+      <g fill="#ffe8b6">
+        <circle cx="120" cy="13" r="2.4"/><circle cx="120" cy="227" r="2.4"/><circle cx="13" cy="120" r="2.4"/><circle cx="227" cy="120" r="2.4"/>
+        <circle cx="46" cy="46" r="1.7" opacity=".8"/><circle cx="194" cy="46" r="1.7" opacity=".8"/><circle cx="46" cy="194" r="1.7" opacity=".8"/><circle cx="194" cy="194" r="1.7" opacity=".8"/>
+      </g>
+    </svg>
+    <div class="year">2027</div>
+    <div class="caption">Happy New Year</div>
+  </div>
+</body>
+</html>

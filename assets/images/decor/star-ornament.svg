@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 210" width="120" height="210" role="img" aria-labelledby="title alt">
+  <title>Ngôi sao treo trang trí</title>
+  <desc>Ngôi sao vàng treo trên dây mảnh, có quầng sáng và tua rua nhỏ.</desc>
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe4ad" stop-opacity=".58"/>
+      <stop offset=".52" stop-color="#f4cf87" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#f4cf87" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8e4"/>
+      <stop offset=".28" stop-color="#f8dca4"/>
+      <stop offset=".58" stop-color="#e6b466"/>
+      <stop offset=".82" stop-color="#f7d796"/>
+      <stop offset="1" stop-color="#bd8239"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d59d4e"/>
+      <stop offset="1" stop-color="#a46b2e"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+
+  <circle cx="60" cy="92" r="60" fill="url(#halo)"/>
+  <path d="M60 0 L60 46" fill="none" stroke="#f2cf8e" stroke-width="1.4" opacity=".8"/>
+  <circle cx="60" cy="47" r="4.5" fill="none" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M60 52 L60 59" stroke="#f3cb84" stroke-width="2.2"/>
+
+  <!-- ngôi sao 5 cánh -->
+  <g transform="translate(60 101)">
+    <g filter="url(#soft)" opacity=".45" transform="translate(2 4)">
+      <path d="M0 -46 L13.5 -14.5 L47.5 -12.5 L21 9.5 L29.5 43 L0 24.5 L-29.5 43 L-21 9.5 L-47.5 -12.5 L-13.5 -14.5Z" fill="#9c5b28"/>
+    </g>
+    <path d="M0 -48 L13.5 -15 L48 -13 L21 10 L30 45 L0 25.5 L-30 45 L-21 10 L-48 -13 L-13.5 -15Z" fill="url(#gold)" stroke="#fff2d0" stroke-opacity=".65" stroke-width="1.2"/>
+    <!-- các mặt phẳng tạo chiều sâu -->
+    <path d="M0 -48 L0 25.5 L-30 45 L-21 10 L-48 -13 L-13.5 -15Z" fill="url(#goldDark)" opacity=".4"/>
+    <path d="M0 -48 L13.5 -15 L21 10 L0 25.5Z" fill="#fff8e8" opacity=".24"/>
+    <path d="M0 -27 L7.8 -8.7 L27.5 -7.5 L12.2 5.7 L17 25.8 L0 14.8 L-17 25.8 L-12.2 5.7 L-27.5 -7.5 L-7.8 -8.7Z" fill="none" stroke="#fff6de" stroke-opacity=".55" stroke-width=".9"/>
+    <circle cx="0" cy="-1" r="4.2" fill="#fff9e9"/>
+    <circle cx="0" cy="-1" r="8" fill="none" stroke="#ffe9b8" stroke-opacity=".6" stroke-width="1"/>
+  </g>
+
+  <!-- lấp lánh -->
+  <g fill="#fff2cf">
+    <path d="M93 50 C94 56 95.5 57.5 101 58.5 C95.5 59.5 94 61 93 67 C92 61 90.5 59.5 85 58.5 C90.5 57.5 92 56 93 50Z" opacity=".9"/>
+    <path d="M24 125 C24.7 129 25.6 130 29.5 130.8 C25.6 131.6 24.7 132.6 24 136.6 C23.3 132.6 22.4 131.6 18.5 130.8 C22.4 130 23.3 129 24 125Z" opacity=".7"/>
+    <circle cx="99" cy="119" r="1.6" opacity=".65"/>
+  </g>
+
+  <!-- đính và tua -->
+  <path d="M60 148 L60 160" stroke="#e7b86c" stroke-width="2.2"/>
+  <circle cx="60" cy="163" r="5.5" fill="url(#gold)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M53 171 C47 184 45 194 46 205" stroke="#f3cb83" stroke-width="1.8"/>
+    <path d="M57 170 C54 184 53 195 54 208" stroke="#ffe1a8" stroke-width="1.5"/>
+    <path d="M60 170 L60 210" stroke="#eebf72" stroke-width="2"/>
+    <path d="M63 170 C66 184 67 195 66 208" stroke="#ffe1a8" stroke-width="1.5"/>
+    <path d="M67 171 C73 184 75 194 74 205" stroke="#f3cb83" stroke-width="1.8"/>
+  </g>
+</svg>

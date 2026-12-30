@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="title alt">
+  <title>Huy hiệu sao và trăng</title>
+  <desc>Huy hiệu tròn viền vàng với ngôi sao tám cánh, trăng lưỡi liềm và những vì sao nhỏ.</desc>
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe6b0" stop-opacity=".5"/>
+      <stop offset=".56" stop-color="#f4cf87" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#f4cf87" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7e1"/>
+      <stop offset=".3" stop-color="#f9dda4"/>
+      <stop offset=".62" stop-color="#e3b164"/>
+      <stop offset=".86" stop-color="#f6d596"/>
+      <stop offset="1" stop-color="#bc8139"/>
+    </linearGradient>
+    <radialGradient id="star" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#fff9ec"/>
+      <stop offset=".4" stop-color="#ffe3ac"/>
+      <stop offset=".78" stop-color="#e7b568"/>
+      <stop offset="1" stop-color="#b97f38"/>
+    </radialGradient>
+    <radialGradient id="moon" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#fff9e8"/>
+      <stop offset=".5" stop-color="#ffe2a8"/>
+      <stop offset="1" stop-color="#d9a154"/>
+    </radialGradient>
+    <mask id="crescentCut">
+      <rect width="240" height="240" fill="black"/>
+      <circle cx="120" cy="120" r="37" fill="white"/>
+      <circle cx="136" cy="109" r="31" fill="black"/>
+    </mask>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter>
+  </defs>
+
+  <circle cx="120" cy="120" r="120" fill="url(#halo)"/>
+  <g fill="none" stroke="url(#gold)" stroke-linecap="round">
+    <circle cx="120" cy="120" r="108" stroke-width="1.5" opacity=".8"/>
+    <circle cx="120" cy="120" r="101" stroke-width=".8" opacity=".5" stroke-dasharray="1.5 6"/>
+    <circle cx="120" cy="120" r="88" stroke-width="1.1" opacity=".62"/>
+    <path d="M120 4 L122 21 L120 36 L118 21 Z" opacity=".9"/>
+    <path d="M120 204 L122 219 L120 236 L118 219 Z" opacity=".9"/>
+    <path d="M4 120 L21 118 L36 120 L21 122 Z" opacity=".9"/>
+    <path d="M204 120 L219 118 L236 120 L219 122 Z" opacity=".9"/>
+  </g>
+
+  <!-- chấm sao quanh vòng -->
+  <g fill="#ffe6b0">
+    <circle cx="120" cy="12" r="2.2" opacity=".9"/><circle cx="120" cy="228" r="2.2" opacity=".9"/>
+    <circle cx="12" cy="120" r="2.2" opacity=".9"/><circle cx="228" cy="120" r="2.2" opacity=".9"/>
+    <circle cx="43.2" cy="43.2" r="1.6" opacity=".7"/><circle cx="196.8" cy="43.2" r="1.6" opacity=".7"/>
+    <circle cx="43.2" cy="196.8" r="1.6" opacity=".7"/><circle cx="196.8" cy="196.8" r="1.6" opacity=".7"/>
+    <circle cx="76" cy="14" r="1.3" opacity=".6"/><circle cx="164" cy="14" r="1.3" opacity=".6"/>
+    <circle cx="76" cy="226" r="1.3" opacity=".6"/><circle cx="164" cy="226" r="1.3" opacity=".6"/>
+    <circle cx="15" cy="77" r="1.3" opacity=".6"/><circle cx="15" cy="163" r="1.3" opacity=".6"/>
+    <circle cx="225" cy="77" r="1.3" opacity=".6"/><circle cx="225" cy="163" r="1.3" opacity=".6"/>
+  </g>
+
+  <!-- vầng sáng trung tâm -->
+  <circle cx="120" cy="120" r="66" fill="url(#halo)" opacity=".9"/>
+
+  <!-- trăng lưỡi liềm phía sau ngôi sao -->
+  <g mask="url(#crescentCut)">
+    <circle cx="120" cy="120" r="37" fill="url(#moon)"/>
+  </g>
+
+  <!-- ngôi sao 8 cánh -->
+  <g filter="url(#soft)" opacity=".55">
+    <path d="M120 58 C125 92 140 107 174 112 C140 117 125 132 120 174 C115 132 100 117 66 112 C100 107 115 92 120 58Z" fill="#f3be6f"/>
+    <path d="M120 58 C125 92 140 107 174 112 C140 117 125 132 120 174 C115 132 100 117 66 112 C100 107 115 92 120 58Z" transform="rotate(45 120 120)" fill="#f3be6f" opacity=".8"/>
+  </g>
+  <g>
+    <path d="M120 54 C125.5 93 139 106.5 178 112 C139 117.5 125.5 131 120 170 C114.5 131 101 117.5 62 112 C101 106.5 114.5 93 120 54Z" fill="url(#star)" stroke="#fff3d6" stroke-opacity=".6" stroke-width=".9"/>
+    <path d="M120 54 C125.5 93 139 106.5 178 112 C139 117.5 125.5 131 120 170 C114.5 131 101 117.5 62 112 C101 106.5 114.5 93 120 54Z" transform="rotate(45 120 120) scale(.6)" transform-origin="120 120" fill="url(#star)" opacity=".86" stroke="#fff3d6" stroke-opacity=".5" stroke-width=".8"/>
+    <path d="M120 80 C122 102 127 108 149 112 C127 116 122 122 120 144 C118 122 113 116 91 112 C113 108 118 102 120 80Z" fill="#fff9ec" opacity=".55"/>
+    <circle cx="120" cy="112" r="4.2" fill="#fffdf5"/>
+    <circle cx="120" cy="112" r="8.4" fill="none" stroke="#ffe5ad" stroke-opacity=".6" stroke-width="1"/>
+  </g>
+
+  <!-- sao lấp lánh -->
+  <g fill="#fff0c9">
+    <path d="M191 70 C192 77 194 79 201 80 C194 81 192 83 191 90 C190 83 188 81 181 80 C188 79 190 77 191 70Z" opacity=".95"/>
+    <path d="M49 164 C50 169 51 170 56 171 C51 172 50 173 49 178 C48 173 47 172 42 171 C47 170 48 169 49 164Z" opacity=".8"/>
+    <path d="M168 180 C168.7 184 169.3 184.6 173 185.4 C169.3 186.2 168.7 186.8 168 191 C167.3 186.8 166.7 186.2 163 185.4 C166.7 184.6 167.3 184 168 180Z" opacity=".75"/>
+    <circle cx="185" cy="153" r="1.5" opacity=".66"/><circle cx="62" cy="62" r="1.4" opacity=".6"/>
+  </g>
+</svg>
