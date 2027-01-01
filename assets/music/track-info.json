@@ -1,27 +1,16 @@
 {
-  "title": "Mùa của những khởi đầu",
-  "titleEn": "Season of Beginnings",
-  "artist": "A little wish · Original Score",
+  "title": "Một Năm Mới Bình An",
+  "titleEn": "A Peaceful New Year",
+  "artist": "Sơn Tùng M-TP",
   "album": "Happy New Year 2027",
-  "bpm": 100.0,
-  "key": "D major",
-  "timeSignature": "4/4",
-  "bars": 32,
-  "form": [
-    "intro (4 bars)",
-    "theme A (8 bars)",
-    "chorus B (8 bars)",
-    "bridge (4 bars)",
-    "finale A' (8 bars)",
-    "outro tail (3.2 s)"
-  ],
-  "durationSeconds": 80.0,
+  "genre": "Nhạc Trẻ",
   "format": "MP3",
-  "bitrateKbps": 192,
+  "bitrateKbps": 320,
   "sampleRateHz": 44100,
   "channels": 2,
+  "durationSeconds": 247.197,
   "loopable": true,
-  "license": "Original composition & recording, created for this project; no third-party samples.",
-  "composer": "Sáng tác & tổng hợp gốc cho dự án Happy New Year 2027 (NumPy synthesis)",
-  "description": "Một bản instrumental ấm áp, rực rỡ với piano mềm, hộp nhạc, glockenspiel, pad dây, bass dịu và nhịp lễ hội tiết chế. Cấu trúc intro – A – B – bridge – A' – kết lắng, dài 80 giây và lặp lại mượt mà."
+  "source": "Tệp MP3 do chủ dự án cung cấp (bản gốc 320 kbps, có ảnh bìa nhúng).",
+  "license": "Tệp do chủ dự án cung cấp; không thuộc giấy phép MIT của mã nguồn. Cần có quyền sử dụng khi phát hành công khai.",
+  "description": "Nhạc nền hiện tại của thiệp Happy New Year 2027. Bản thu được phát lặp lại trong trình phát của trang; tệp gốc được giữ nguyên chất lượng."
 }

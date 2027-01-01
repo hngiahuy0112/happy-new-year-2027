@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#050714">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; media-src 'self'; connect-src 'self' https://is.gd; object-src 'none'; base-uri 'self'; form-action 'self'">
 
   <title>Happy New Year 2027 — Một món quà nhỏ gửi đến bạn</title>
   <meta name="description" content="Một lá thư, vài vì sao, một bản nhạc và lời chúc cho năm 2027. Mở món quà nhỏ, rồi gửi lời chúc này đến người bạn thương.">
@@ -388,7 +388,7 @@
 
             <div class="share-link">
               <span class="share-link__icon" aria-hidden="true"><svg class="icon"><use href="#i-link"></use></svg></span>
-              <span class="share-link__url" id="shareUrl">https://hngiahuy0112.github.io/happy-new-year-2027/</span>
+              <span class="share-link__url" id="shareUrl" aria-live="polite" aria-atomic="true">https://is.gd/hngiahuy2027</span>
               <button class="btn btn--gold btn--copy" id="copyLink" type="button">
                 <svg class="icon icon--sm" id="copyLinkIcon" aria-hidden="true"><use href="#i-copy"></use></svg>
                 <span id="copyLinkLabel">Sao chép</span>
@@ -408,7 +408,7 @@
 
             <p class="share-note">
               <svg class="icon icon--sm" aria-hidden="true"><use href="#i-sparkles"></use></svg>
-              Mẹo nhỏ: thêm tên người nhận và lời chúc riêng để món quà thêm phần đặc biệt.
+              Liên kết cá nhân được tự động rút gọn qua is.gd khi bạn sao chép hoặc chia sẻ.
             </p>
           </div>
         </div>
@@ -427,7 +427,7 @@
             <span aria-hidden="true">·</span>
             <a href="https://github.com/hngiahuy0112/happy-new-year-2027" target="_blank" rel="noopener noreferrer">Mã nguồn trên GitHub</a>
           </div>
-          <p class="site-footer__credit">Nhạc nền: “Mùa của những khởi đầu” — sáng tác &amp; hoà âm gốc cho thiệp này.<br>© 2027 A little wish. Made with <span class="site-footer__heart" aria-hidden="true">♥</span> for a brighter year.</p>
+          <p class="site-footer__credit">Nhạc nền: “Một Năm Mới Bình An” — Sơn Tùng M-TP.<br>© 2027 A little wish. Made with <span class="site-footer__heart" aria-hidden="true">♥</span> for a brighter year.</p>
         </div>
       </footer>
     </main>
@@ -435,13 +435,13 @@
 
   <!-- Trình phát nhạc nền -->
   <aside class="music-dock" id="musicDock" aria-label="Trình phát nhạc nền">
-    <button class="music-pill" id="musicToggle" type="button" aria-pressed="false" aria-label="Phát nhạc nền: Mùa của những khởi đầu">
+    <button class="music-pill" id="musicToggle" type="button" aria-pressed="false" aria-label="Phát nhạc nền: Một Năm Mới Bình An">
       <span class="music-pill__disc" aria-hidden="true">
         <svg class="icon"><use href="#i-note"></use></svg>
       </span>
       <span class="music-pill__meta">
         <span class="music-pill__status" id="musicStatus">Nhạc nền</span>
-        <span class="music-pill__title">Mùa của những khởi đầu</span>
+        <span class="music-pill__title">Một Năm Mới Bình An</span>
       </span>
       <span class="music-pill__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     </button>
@@ -484,7 +484,7 @@
 
       <p class="customize__privacy">
         <svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg>
-        Thông tin chỉ nằm trong liên kết — không lưu lên máy chủ.
+        Nội dung nằm trong liên kết, không lưu trên máy chủ của thiệp. Khi tạo liên kết ngắn, liên kết được gửi tới is.gd.
       </p>
 
       <div class="customize__actions">
@@ -502,8 +502,8 @@
     <span id="toastText"></span>
   </div>
 
-  <audio id="bgMusic" preload="metadata" loop>
-    <source src="assets/music/mua-cua-nhung-khoi-dau.mp3" type="audio/mpeg">
+  <audio id="bgMusic" preload="metadata" loop aria-label="Nhạc nền: Một Năm Mới Bình An — Sơn Tùng M-TP">
+    <source src="assets/music/mot-nam-moi-binh-an.mp3" type="audio/mpeg">
   </audio>
 
   <script src="assets/js/app.js" defer></script>

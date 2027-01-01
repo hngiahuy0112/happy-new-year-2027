@@ -1,8 +1,38 @@
 [
   {
+    "name": "motion: bầu trời sao canvas có vẽ",
+    "pass": true,
+    "detail": "15"
+  },
+  {
+    "name": "motion: pháo hoa/confetti canvas có vẽ",
+    "pass": true,
+    "detail": "131"
+  },
+  {
     "name": "desktop tải được trang",
     "pass": true,
     "detail": "200"
+  },
+  {
+    "name": "nhạc nền dùng tệp MP3 mới",
+    "pass": true,
+    "detail": "http://127.0.0.1:8765/assets/music/mot-nam-moi-binh-an.mp3"
+  },
+  {
+    "name": "nhạc nền mới dài khoảng 4:07",
+    "pass": true,
+    "detail": "247.196735"
+  },
+  {
+    "name": "nhạc nền mới được phát lặp lại",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "tên bài hát mới hiển thị trong trình phát",
+    "pass": true,
+    "detail": "Một Năm Mới Bình An"
   },
   {
     "name": "màn mở có tiêu đề Happy New Year 2027",
@@ -32,7 +62,7 @@
   {
     "name": "nhạc tự phát sau khi chạm mở thiệp",
     "pass": true,
-    "detail": "4.078516"
+    "detail": "2.758367"
   },
   {
     "name": "âm lượng fade lên mức nghe",
@@ -65,24 +95,14 @@
     "detail": ""
   },
   {
-    "name": "bầu trời sao canvas có vẽ",
-    "pass": true,
-    "detail": "14"
-  },
-  {
-    "name": "pháo hoa/confetti canvas có vẽ",
-    "pass": true,
-    "detail": "103"
-  },
-  {
     "name": "đếm ngược khớp ngày/giờ/phút hiện tại",
     "pass": true,
-    "detail": "{'days': 1, 'hours': 0, 'minutes': 49, 'seconds': 12, 'text': {'d': '01', 'h': '00', 'm': '49', 's': '12'}, 'label': 'Còn lại trước thềm năm mới', 'aria': 'Còn 1 ngày 0 giờ 49 phút 12 giây nữa là đến năm mới 2027'}"
+    "detail": "{'days': 0, 'hours': 0, 'minutes': 0, 'seconds': 0, 'text': {'d': '00', 'h': '00', 'm': '00', 's': '00'}, 'label': 'Năm mới 2027 đã gõ cửa', 'aria': 'Năm mới 2027 đã đến. Chúc mừng năm mới!'}"
   },
   {
     "name": "đếm ngược có nhãn trợ năng",
     "pass": true,
-    "detail": "Còn 1 ngày 0 giờ 49 phút 12 giây nữa là đến năm mới 2027"
+    "detail": "Năm mới 2027 đã đến. Chúc mừng năm mới!"
   },
   {
     "name": "bấm nút nhạc thì tạm dừng",
@@ -125,9 +145,9 @@
     "detail": ""
   },
   {
-    "name": "heroShare sao chép đúng URL hiện tại",
+    "name": "heroShare sao chép liên kết ngắn của trang",
     "pass": true,
-    "detail": "'http://127.0.0.1:8765/' vs 'http://127.0.0.1:8765/'"
+    "detail": "https://is.gd/hngiahuy2027"
   },
   {
     "name": "toast xuất hiện sau khi sao chép",
@@ -137,7 +157,7 @@
   {
     "name": "nút Sao chép trong khối chia sẻ hoạt động",
     "pass": true,
-    "detail": "http://127.0.0.1:8765/"
+    "detail": "https://is.gd/hngiahuy2027"
   },
   {
     "name": "nút Sao chép đổi nhãn xác nhận",
@@ -145,9 +165,9 @@
     "detail": "Đã sao chép"
   },
   {
-    "name": "shareUrl hiển thị đúng URL",
+    "name": "shareUrl hiển thị liên kết ngắn",
     "pass": true,
-    "detail": "http://127.0.0.1:8765/"
+    "detail": "https://is.gd/hngiahuy2027"
   },
   {
     "name": "dialog mở bằng showModal",
@@ -183,6 +203,21 @@
     "name": "dialog đóng sau khi lưu",
     "pass": true,
     "detail": ""
+  },
+  {
+    "name": "liên kết ngắn được tạo sau khi lưu",
+    "pass": true,
+    "detail": "https://is.gd/NY2027test"
+  },
+  {
+    "name": "is.gd nhận đúng URL cá nhân hoá",
+    "pass": true,
+    "detail": "['http://127.0.0.1:8765/?to=Minh+Anh&from=Gia&m=Q2jDumMgTWluaCBBbmggbeG7mXQgbsSDbSAyMDI3IHRo4bqtdCBy4buxYyBy4buhISDwn46JCgpNb25nIG3hu41pIMSRaeG7gXUgxJHhurlwIMSR4bq9IHPhur0gxJHhur9uIHbhu5tpIGLhuqFuLCB2w6AgbeG7l2kgbmfDoHkgxJHhu4F1IGPDsyBt4buZdCBsw70gZG8gxJHhu4MgbeG7iW0gY8aw4budaS4']"
+  },
+  {
+    "name": "liên kết chia sẻ ngắn hơn URL cá nhân hoá",
+    "pass": true,
+    "detail": "24 vs 277"
   },
   {
     "name": "URL có tham số to/from",
@@ -235,9 +270,14 @@
     "detail": "0"
   },
   {
-    "name": "sao chép sau cá nhân hoá đúng URL mới",
+    "name": "sao chép sau cá nhân hoá dùng liên kết ngắn",
     "pass": true,
-    "detail": "http://127.0.0.1:8765/?to=Minh+Anh&from=Gia&m=Q2jDumMgTWluaCBBbmggbeG7mXQgbsSDbSAyMDI3IHRo4bqtdCBy4buxYyBy4buhISDwn46JCgpNb25nIG3hu41pIMSRaeG7gXUgxJHhurlwIMSR4bq9IHPhur0gxJHhur9uIHbhu5tpIGLhuqFuLCB2w6AgbeG7l2kgbmfDoHkgxJHhu4F1IGPDsyBt4buZdCBsw70gZG8gxJHhu4MgbeG7iW0gY8aw4budaS4"
+    "detail": "https://is.gd/NY2027test"
+  },
+  {
+    "name": "không gọi lại is.gd khi đã có liên kết ngắn",
+    "pass": true,
+    "detail": "1"
   },
   {
     "name": "tải lại vẫn giữ tên người nhận",
@@ -270,6 +310,16 @@
     "detail": ""
   },
   {
+    "name": "sau reload, sao chép tạo lại liên kết ngắn",
+    "pass": true,
+    "detail": "https://is.gd/NY2027test"
+  },
+  {
+    "name": "sau reload, ô chia sẻ cập nhật liên kết ngắn",
+    "pass": true,
+    "detail": "https://is.gd/NY2027test"
+  },
+  {
     "name": "mọi liên kết neo nội bộ có đích",
     "pass": true,
     "detail": "[]"
@@ -297,7 +347,7 @@
   {
     "name": "Web Share API được gọi khi có hỗ trợ",
     "pass": true,
-    "detail": "{'title': 'Happy New Year 2027', 'text': 'Một món quà nhỏ gửi đến bạn: Happy New Year 2027 ✨', 'url': 'http://127.0.0.1:8765/'}"
+    "detail": "{'title': 'Happy New Year 2027', 'text': 'Một món quà nhỏ gửi đến bạn: Happy New Year 2027 ✨', 'url': 'https://is.gd/hngiahuy2027'}"
   },
   {
     "name": "nội dung chia sẻ có tên sự kiện",
@@ -425,9 +475,14 @@
     "detail": "Gửi Người thương"
   },
   {
-    "name": "mobile: sao chép liên kết",
+    "name": "mobile: tạo được liên kết ngắn",
     "pass": true,
-    "detail": "http://127.0.0.1:8765/?to=Ng%C6%B0%E1%BB%9Di+th%C6%B0%C6%A1ng&from=M%C3%ACnh&m=Q2jDumMgYuG6oW4gbsSDbSAyMDI3IHRo4bqtdCBuaGnhu4F1IG5p4buBbSB2dWkgdsOgIHRo4bqtdCBiw6xuaCBhbi4gSOG6uW4gZ-G6t3AgbmhhdSDhu58gbmjhu69uZyDEkWnhu4F1IHThu5F0IMSR4bq5cCBwaMOtYSB0csaw4bubYyE"
+    "detail": "https://is.gd/NY2027test"
+  },
+  {
+    "name": "mobile: sao chép liên kết ngắn",
+    "pass": true,
+    "detail": "https://is.gd/NY2027test"
   },
   {
     "name": "mobile: không có nút chính quá nhỏ",
@@ -528,5 +583,20 @@
     "name": "tablet: không tràn ngang",
     "pass": true,
     "detail": "[768, 768]"
+  },
+  {
+    "name": "khi is.gd lỗi, vẫn sao chép được liên kết đầy đủ",
+    "pass": true,
+    "detail": "http://127.0.0.1:8765/?to=Minh+Anh&from=Gia&m=Q2jDumMgTWluaCBBbmggbeG7mXQgbsSDbSBt4bubaSBiw6xuaCBhbiE"
+  },
+  {
+    "name": "khi is.gd lỗi, ô chia sẻ quay về URL đầy đủ",
+    "pass": true,
+    "detail": "http://127.0.0.1:8765/?to=Minh+Anh&from=Gia&m=Q2jDumMgTWluaCBBbmggbeG7mXQgbsSDbSBt4bubaSBiw6xuaCBhbiE"
+  },
+  {
+    "name": "khi is.gd lỗi, toast báo dùng liên kết đầy đủ",
+    "pass": true,
+    "detail": "Đã sao chép liên kết đầy đủ — giờ bạn chỉ cần gửi đi thôi!"
   }
 ]

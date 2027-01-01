@@ -21,6 +21,7 @@
 
   /* ---------- Nội dung & giới hạn ---------- */
   const LIMITS = { name: 32, message: 420 };
+  const TRACK_TITLE = "Một Năm Mới Bình An";
   const DEFAULTS = {
     to: "bạn",
     from: "Một người luôn mong bạn hạnh phúc",
@@ -28,6 +29,9 @@
       "Năm 2026 sắp khép lại, mang theo những điều đã qua và để lại trong lòng mình thật nhiều biết ơn. Mình mong năm 2027 sẽ đến với bạn thật nhẹ nhàng: có thêm một chút bình an, thêm vài điều đáng nhớ và thật nhiều lý do để mỉm cười.\n\nDù năm nay bạn đã đi qua những gì, xin hãy tin rằng những điều tốt đẹp vẫn đang trên đường tới. Chúc bạn một năm mới an yên, rực rỡ và trọn vẹn theo cách của riêng mình.",
   };
   const CANONICAL_BASE = "https://hngiahuy0112.github.io/happy-new-year-2027/";
+  const SHORT_HOME_URL = "https://is.gd/hngiahuy2027";
+  const SHORTENER_ENDPOINT = "https://is.gd/create.php";
+  const SHORTENER_TIMEOUT_MS = 9000;
   const NEW_YEAR_TARGET = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
   const truncateChars = (value, max) => Array.from(value).slice(0, max).join("");
 
@@ -106,6 +110,91 @@
     }
     const query = params.toString();
     return getBaseUrl() + (query ? `?${query}` : "");
+  }
+
+  function isDefaultGreeting(current = state) {
+    return (
+      current.to === DEFAULTS.to &&
+      current.from === DEFAULTS.from &&
+      current.message === DEFAULTS.message
+    );
+  }
+
+  /* ---------- Liên kết ngắn ----------
+     Nội dung cá nhân hoá vẫn nằm trong URL gốc. Khi chia sẻ, URL đó được gửi
+     tới is.gd một lần cho mỗi nội dung; kết quả được lưu trong bộ nhớ để các
+     lần sao chép / chia sẻ sau dùng lại mà không gọi lại dịch vụ. */
+  const SHORT_LINK_CACHE = new Map();
+  const SHORT_LINK_PENDING = new Map();
+
+  function isValidShortUrl(value) {
+    return /^https:\/\/is\.gd\/[A-Za-z0-9_-]+$/.test(value);
+  }
+
+  function requestShortLink(rawUrl) {
+    if (SHORT_LINK_CACHE.has(rawUrl)) return Promise.resolve(SHORT_LINK_CACHE.get(rawUrl));
+    if (SHORT_LINK_PENDING.has(rawUrl)) return SHORT_LINK_PENDING.get(rawUrl);
+    if (rawUrl.length <= 40) {
+      SHORT_LINK_CACHE.set(rawUrl, rawUrl);
+      return Promise.resolve(rawUrl);
+    }
+
+    const endpoint = new URL(SHORTENER_ENDPOINT);
+    endpoint.searchParams.set("format", "json");
+    endpoint.searchParams.set("url", rawUrl);
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), SHORTENER_TIMEOUT_MS);
+    const request = fetch(endpoint.toString(), {
+      method: "GET",
+      mode: "cors",
+      credentials: "omit",
+      headers: { Accept: "application/json" },
+      referrerPolicy: "no-referrer",
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`is.gd trả về HTTP ${response.status}`);
+        const data = await response.json();
+        const shortUrl = typeof data?.shorturl === "string" ? data.shorturl.trim() : "";
+        if (data?.errorcode || !isValidShortUrl(shortUrl)) {
+          throw new Error(data?.errormessage || "Phản hồi rút gọn không hợp lệ");
+        }
+        SHORT_LINK_CACHE.set(rawUrl, shortUrl);
+        return shortUrl;
+      })
+      .finally(() => {
+        window.clearTimeout(timer);
+        SHORT_LINK_PENDING.delete(rawUrl);
+      });
+    SHORT_LINK_PENDING.set(rawUrl, request);
+    return request;
+  }
+
+  function shareUrlForDisplay() {
+    if (isDefaultGreeting()) return SHORT_HOME_URL;
+    const rawUrl = buildShareUrl();
+    return SHORT_LINK_CACHE.get(rawUrl) || rawUrl;
+  }
+
+  function shareNeedsShortening() {
+    return !isDefaultGreeting() && !SHORT_LINK_CACHE.has(buildShareUrl());
+  }
+
+  async function resolveShareLink() {
+    if (isDefaultGreeting()) return { url: SHORT_HOME_URL, shortened: true };
+    const rawUrl = buildShareUrl();
+    if (SHORT_LINK_CACHE.has(rawUrl)) {
+      const cached = SHORT_LINK_CACHE.get(rawUrl);
+      return { url: cached, shortened: cached !== rawUrl };
+    }
+    try {
+      const shortUrl = await requestShortLink(rawUrl);
+      if (buildShareUrl() === rawUrl) renderShareUrl();
+      return { url: shortUrl, shortened: shortUrl !== rawUrl };
+    } catch (error) {
+      renderShareUrl();
+      return { url: rawUrl, shortened: false };
+    }
   }
 
   function recipientLabel(current = state) {
@@ -587,10 +676,10 @@
         toggle.setAttribute("aria-label", "Không tải được nhạc nền");
       } else if (playing) {
         status.textContent = "Đang phát";
-        toggle.setAttribute("aria-label", "Tạm dừng nhạc nền: Mùa của những khởi đầu");
+        toggle.setAttribute("aria-label", `Tạm dừng nhạc nền: ${TRACK_TITLE}`);
       } else {
         status.textContent = "Nhạc nền";
-        toggle.setAttribute("aria-label", "Phát nhạc nền: Mùa của những khởi đầu");
+        toggle.setAttribute("aria-label", `Phát nhạc nền: ${TRACK_TITLE}`);
       }
     }
 
@@ -775,6 +864,13 @@
     if (twitterTitle) twitterTitle.setAttribute("content", title);
   }
 
+  function renderShareUrl() {
+    if (!shareUrlEl) return;
+    const url = shareUrlForDisplay();
+    if (shareUrlEl.textContent !== url) shareUrlEl.textContent = url;
+    shareUrlEl.setAttribute("title", url);
+  }
+
   function renderGift() {
     const toLabel = recipientLabel();
     const fromLower = fromInSentence();
@@ -784,11 +880,7 @@
     if (letterTo) letterTo.textContent = state.to === DEFAULTS.to ? "Gửi bạn thân mến," : `Gửi ${state.to},`;
     if (letterFrom) letterFrom.textContent = state.from;
     if (letterBody) renderMessage(letterBody, state.message);
-    if (shareUrlEl) {
-      const url = buildShareUrl();
-      shareUrlEl.textContent = url;
-      shareUrlEl.setAttribute("title", url);
-    }
+    renderShareUrl();
     updateMeta();
   }
 
@@ -868,6 +960,8 @@
     };
     try { window.history.replaceState(null, "", buildShareUrl(state)); } catch (error) { /* bỏ qua */ }
     renderGift();
+    /* Tạo sẵn liên kết ngắn để nút sao chép / chia sẻ dùng được ngay. */
+    void resolveShareLink();
     closeCustomize();
     showToast("Thiệp đã được cá nhân hoá ✨ Giờ bạn có thể sao chép hoặc chia sẻ liên kết.");
     window.setTimeout(() => {
@@ -883,6 +977,15 @@
   const copyLinkLabel = $("#copyLinkLabel");
   const copyLinkIcon = $("#copyLinkIcon");
   let copyResetTimer = null;
+
+  function setSharePending(pending) {
+    if (copyLinkBtn) {
+      copyLinkBtn.classList.toggle("is-loading", pending);
+      copyLinkBtn.setAttribute("aria-busy", pending ? "true" : "false");
+    }
+    if (copyLinkLabel) copyLinkLabel.textContent = pending ? "Đang rút gọn…" : "Sao chép";
+    if (shareUrlEl) shareUrlEl.setAttribute("aria-busy", pending ? "true" : "false");
+  }
 
   async function copyTextToClipboard(text) {
     try {
@@ -922,17 +1025,42 @@
   }
 
   async function copyShareLink() {
-    const ok = await copyTextToClipboard(buildShareUrl());
+    setCopiedFeedback(false);
+    const needsShortening = shareNeedsShortening();
+    if (needsShortening) {
+      setSharePending(true);
+      showToast("Đang tạo liên kết ngắn…", 15000);
+    }
+    let result;
+    try {
+      result = await resolveShareLink();
+    } finally {
+      if (needsShortening) setSharePending(false);
+    }
+    const ok = await copyTextToClipboard(result.url);
     if (ok) {
       setCopiedFeedback(true);
-      showToast("Đã sao chép liên kết thiệp — giờ bạn chỉ cần gửi đi thôi!");
+      showToast(result.shortened ? "Đã sao chép liên kết ngắn — giờ bạn chỉ cần gửi đi thôi!" : "Đã sao chép liên kết đầy đủ — giờ bạn chỉ cần gửi đi thôi!");
+    } else if (needsShortening && result.shortened) {
+      showToast("Liên kết ngắn đã sẵn sàng. Hãy chạm “Sao chép” thêm lần nữa nhé.", 5200);
     } else {
       showToast("Không thể tự động sao chép. Bạn hãy chọn liên kết trong ô và sao chép thủ công nhé.");
     }
   }
 
   async function shareGift() {
-    const url = buildShareUrl();
+    const needsShortening = shareNeedsShortening();
+    if (needsShortening) {
+      setSharePending(true);
+      showToast("Đang tạo liên kết ngắn…", 15000);
+    }
+    let result;
+    try {
+      result = await resolveShareLink();
+    } finally {
+      if (needsShortening) setSharePending(false);
+    }
+    const url = result.url;
     const text = `Một món quà nhỏ gửi đến ${recipientLabel()}: Happy New Year 2027 ✨`;
     if (typeof navigator.share === "function") {
       try {
@@ -945,7 +1073,9 @@
     const ok = await copyTextToClipboard(url);
     if (ok) {
       setCopiedFeedback(true);
-      showToast("Đã sao chép liên kết — bạn có thể gửi ngay cho người thương!");
+      showToast(result.shortened ? "Đã sao chép liên kết ngắn — bạn có thể gửi ngay cho người thương!" : "Đã sao chép liên kết đầy đủ — bạn có thể gửi ngay cho người thương!");
+    } else if (needsShortening && result.shortened) {
+      showToast("Liên kết ngắn đã sẵn sàng. Hãy chạm “Chia sẻ ngay” hoặc “Sao chép” thêm lần nữa nhé.", 5200);
     } else {
       showToast("Thiết bị chưa hỗ trợ chia sẻ nhanh. Bạn hãy sao chép liên kết trong ô bên dưới nhé.");
     }

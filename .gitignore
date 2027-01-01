@@ -2,6 +2,8 @@
 .qa-deps/
 tools/qa/screens/
 tools/qa/decor/_test.*
+tools/qa/*.log
+tools/qa/live-verification.json
 __pycache__/
 *.pyc
 

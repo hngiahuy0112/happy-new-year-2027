@@ -23,11 +23,15 @@ SOFTWARE.
 ---
 
 Original creative works included in this project:
-- Background music "Mùa của những khởi đầu" — original instrumental composed and
-  synthesized for this project; no third-party samples or recordings.
-- Illustrations (apricot branches, lantern, celestial badge, star ornament,
-  skyline, icons, Open Graph artwork) — original vector artwork generated for
-  this project.
+- Website source code, original text and illustrations (apricot branches, lantern,
+  celestial badge, star ornament, skyline, icons, Open Graph artwork) — created
+  for this project and covered by the MIT License above.
+- Legacy instrumental "Mùa của những khởi đầu" — original instrumental composed
+  and synthesized for this project; no third-party samples or recordings. It is
+  kept as an archive in the repository/tools and is no longer loaded by the site.
+- Current background music "Một Năm Mới Bình An" — Sơn Tùng M-TP. The audio file
+  was provided by the project owner and is NOT covered by the MIT License above.
+  Publishing or redistributing it requires permission from the rights holder.
 
 Third-party fonts are self-hosted under the SIL Open Font License:
 - Cormorant Garamond (Christian Thalmann / Catharsis Fonts)

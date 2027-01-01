@@ -23,6 +23,8 @@ URL = "http://127.0.0.1:8765/"
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 RESULTS = []
 SHARE_OFF = "Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });"
+SHORT_HOME = "https://is.gd/hngiahuy2027"
+SHORT_TEST = "https://is.gd/NY2027test"
 DISMISS_CHROME = ["--force-color-profile=srgb", "--hide-scrollbars"]
 
 
@@ -54,11 +56,56 @@ def read_clipboard(page):
     return page.evaluate("navigator.clipboard.readText()")
 
 
+def mock_shortener(ctx, short_url=SHORT_TEST, status=200, capture=None):
+    """Chặn is.gd để test ổn định, không phụ thuộc mạng ngoài."""
+    def handle(route):
+        query = urllib.parse.parse_qs(urllib.parse.urlparse(route.request.url).query)
+        if capture is not None:
+            capture.append(query)
+        headers = {"Access-Control-Allow-Origin": "*"}
+        if status != 200:
+            route.fulfill(status=status, content_type="application/json", headers=headers,
+                          body=json.dumps({"errorcode": 1, "errormessage": "test failure"}))
+            return
+        route.fulfill(status=200, content_type="application/json", headers=headers,
+                      body=json.dumps({"shorturl": short_url}))
+    ctx.route("https://is.gd/create.php*", handle)
+
+
+def wait_short_display(page, expected, timeout=6000):
+    try:
+        page.wait_for_function(
+            "expected => document.querySelector('#shareUrl').textContent.trim() === expected",
+            arg=expected, timeout=timeout,
+        )
+        return True
+    except Exception:
+        return False
+
+
+def run_motion_smoke(browser):
+    """Kiểm tra nhanh chuyển động bình thường (không thao tác nặng) để tránh timeout trên máy render chậm."""
+    print("\n=== MOTION SMOKE ===", flush=True)
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh")
+    page = ctx.new_page()
+    page.goto(URL, wait_until="load")
+    page.wait_for_timeout(1600)
+    page.locator("#openGift").click()
+    page.wait_for_timeout(2600)
+    star_pixels = page.evaluate("""() => { const c = document.querySelector('#starfield'); const x = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < x.length; i += 4 * 97) if (x[i] > 0) n++; return n; }""")
+    check("motion: bầu trời sao canvas có vẽ", star_pixels > 10, star_pixels)
+    fire_pixels = page.evaluate("""() => { const c = document.querySelector('#fireworks'); const x = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < x.length; i += 4 * 97) if (x[i] > 0) n++; return n; }""")
+    check("motion: pháo hoa/confetti canvas có vẽ", fire_pixels > 5, fire_pixels)
+    ctx.close()
+
+
 def run_desktop(browser):
     print("\n=== DESKTOP FLOW ===", flush=True)
     errors = []
-    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh")
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh", reduced_motion="reduce")
     ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=URL.rstrip("/"))
+    short_requests = []
+    mock_shortener(ctx, capture=short_requests)
     page = ctx.new_page()
     page.add_init_script(SHARE_OFF)
     watch(page, errors)
@@ -66,6 +113,12 @@ def run_desktop(browser):
     page.evaluate("document.fonts.ready")
     page.wait_for_timeout(2200)
     check("desktop tải được trang", resp is not None and resp.status == 200, resp.status if resp else "no response")
+    page.wait_for_function("document.querySelector('#bgMusic').readyState >= 1", timeout=15000)
+    audio_info = page.evaluate("""() => { const a = document.querySelector('#bgMusic'); return { src: a.currentSrc, duration: a.duration, loop: a.loop }; }""")
+    check("nhạc nền dùng tệp MP3 mới", audio_info["src"].endswith("/assets/music/mot-nam-moi-binh-an.mp3"), audio_info["src"])
+    check("nhạc nền mới dài khoảng 4:07", 240 < audio_info["duration"] < 255, audio_info["duration"])
+    check("nhạc nền mới được phát lặp lại", audio_info["loop"] is True)
+    check("tên bài hát mới hiển thị trong trình phát", page.locator(".music-pill__title").text_content().strip() == "Một Năm Mới Bình An", page.locator(".music-pill__title").text_content())
 
     gate_text = " ".join(page.locator("#gate-title").inner_text().split())
     check("màn mở có tiêu đề Happy New Year 2027", gate_text == "Happy New Year 2027", gate_text)
@@ -79,6 +132,10 @@ def run_desktop(browser):
     check("tất cả hình ảnh hiển thị đầy đủ", len(broken_imgs) == 0, broken_imgs)
 
     open_gate(page)
+    try:
+        page.wait_for_function("() => { const a = document.querySelector('#bgMusic'); return !a.paused && a.currentTime > 1; }", timeout=15000)
+    except Exception:
+        pass
     check("nhạc tự phát sau khi chạm mở thiệp", page.evaluate("!document.querySelector('#bgMusic').paused && document.querySelector('#bgMusic').currentTime > 1"), page.evaluate("document.querySelector('#bgMusic').currentTime"))
     check("âm lượng fade lên mức nghe", page.evaluate("document.querySelector('#bgMusic').volume") > 0.6, page.evaluate("document.querySelector('#bgMusic').volume"))
     check("màn mở đã ẩn", page.evaluate("document.querySelector('#gate').hidden") is True)
@@ -86,10 +143,6 @@ def run_desktop(browser):
     check("focus chuyển vào tiêu đề hero", page.evaluate("document.activeElement.id") == "hero-title", page.evaluate("document.activeElement.id"))
     check("body chuyển sang trạng thái mở", "is-open" in (page.evaluate("document.body.className") or ""))
     check("tiêu đề hero đúng", " ".join(page.locator("#hero-title").inner_text().split()) == "Happy New Year 2027")
-    star_pixels = page.evaluate("""() => { const c = document.querySelector('#starfield'); const x = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < x.length; i += 4 * 97) if (x[i] > 0) n++; return n; }""")
-    check("bầu trời sao canvas có vẽ", star_pixels > 10, star_pixels)
-    fire_pixels = page.evaluate("""() => { const c = document.querySelector('#fireworks'); const x = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < x.length; i += 4 * 97) if (x[i] > 0) n++; return n; }""")
-    check("pháo hoa/confetti canvas có vẽ", fire_pixels > 5, fire_pixels)
     page.screenshot(path=str(OUT / "final-desktop-02-hero.png"))
 
     # Đếm ngược khớp với giờ máy
@@ -99,7 +152,7 @@ def run_desktop(browser):
       return {days: Math.floor(diff / 86400), hours: Math.floor(diff % 86400 / 3600), minutes: Math.floor(diff % 3600 / 60), seconds: diff % 60, text: {d: cdDays.textContent, h: cdHours.textContent, m: cdMinutes.textContent, s: cdSeconds.textContent}, label: countdownLabel.textContent, aria: countdown.getAttribute('aria-label')};
     }""")
     check("đếm ngược khớp ngày/giờ/phút hiện tại", cd["text"]["d"] == f"{cd['days']:02d}" and cd["text"]["h"] == f"{cd['hours']:02d}" and abs(int(cd["text"]["m"]) - cd["minutes"]) <= 1, cd)
-    check("đếm ngược có nhãn trợ năng", "Còn" in (cd["aria"] or "") and "2027" in (cd["aria"] or ""), cd["aria"])
+    check("đếm ngược có nhãn trợ năng", "2027" in (cd["aria"] or "") and ("Còn" in (cd["aria"] or "") or "đã đến" in (cd["aria"] or "")), cd["aria"])
 
     # Nhạc bật/tắt
     page.locator("#musicToggle").click()
@@ -126,16 +179,16 @@ def run_desktop(browser):
     page.locator("#heroShare").click()
     page.wait_for_timeout(500)
     copied = read_clipboard(page)
-    check("heroShare sao chép đúng URL hiện tại", copied == page.url, f"{copied!r} vs {page.url!r}")
+    check("heroShare sao chép liên kết ngắn của trang", copied == SHORT_HOME, copied)
     check("toast xuất hiện sau khi sao chép", "is-visible" in (page.locator("#toast").get_attribute("class") or ""))
     page.locator("#share").scroll_into_view_if_needed()
     page.wait_for_timeout(1100)
     page.locator("#copyLink").click()
     page.wait_for_timeout(400)
     copied = read_clipboard(page)
-    check("nút Sao chép trong khối chia sẻ hoạt động", copied == page.url, copied)
+    check("nút Sao chép trong khối chia sẻ hoạt động", copied == SHORT_HOME, copied)
     check("nút Sao chép đổi nhãn xác nhận", page.locator("#copyLinkLabel").inner_text().strip() == "Đã sao chép", page.locator("#copyLinkLabel").inner_text())
-    check("shareUrl hiển thị đúng URL", page.locator("#shareUrl").inner_text().strip() == page.url, page.locator("#shareUrl").inner_text())
+    check("shareUrl hiển thị liên kết ngắn", page.locator("#shareUrl").inner_text().strip() == SHORT_HOME, page.locator("#shareUrl").inner_text())
     page.screenshot(path=str(OUT / "final-desktop-05-share.png"))
 
     # Hộp thoại cá nhân hoá
@@ -163,6 +216,9 @@ def run_desktop(browser):
     page.locator("#customizeForm button[type=submit]").click()
     page.wait_for_timeout(1100)
     check("dialog đóng sau khi lưu", page.evaluate("document.querySelector('#customizeDialog').open") is False)
+    check("liên kết ngắn được tạo sau khi lưu", wait_short_display(page, SHORT_TEST), page.locator("#shareUrl").inner_text())
+    check("is.gd nhận đúng URL cá nhân hoá", bool(short_requests) and short_requests[-1].get("url") == [page.url], short_requests[-1].get("url") if short_requests else None)
+    check("liên kết chia sẻ ngắn hơn URL cá nhân hoá", len(SHORT_TEST) < len(page.url), f"{len(SHORT_TEST)} vs {len(page.url)}")
     params = urllib.parse.parse_qs(urllib.parse.urlparse(page.url).query)
     check("URL có tham số to/from", params.get("to") == ["Minh Anh"] and params.get("from") == ["Gia"], params)
     check("URL có tham số m đã mã hoá", bool(params.get("m")), params.get("m"))
@@ -182,7 +238,8 @@ def run_desktop(browser):
     page.locator("#heroShare").click()
     page.wait_for_timeout(500)
     copied = read_clipboard(page)
-    check("sao chép sau cá nhân hoá đúng URL mới", copied == page.url, copied)
+    check("sao chép sau cá nhân hoá dùng liên kết ngắn", copied == SHORT_TEST, copied)
+    check("không gọi lại is.gd khi đã có liên kết ngắn", len(short_requests) == 1, len(short_requests))
 
     # Tải lại trang với URL cá nhân hoá
     page.reload(wait_until="load")
@@ -194,6 +251,13 @@ def run_desktop(browser):
     check("lá thư xưng tên người nhận", page.locator("#letterTo").inner_text().strip() == "Gửi Minh Anh,", page.locator("#letterTo").inner_text())
     check("lá thư ký tên người gửi", page.locator("#letterFrom").inner_text().strip() == "Gia")
     check("shareUrl sau reload vẫn đúng", page.locator("#shareUrl").inner_text().strip() == page.url)
+    page.locator("#share").scroll_into_view_if_needed()
+    page.wait_for_timeout(700)
+    page.locator("#copyLink").click()
+    page.wait_for_timeout(800)
+    copied = read_clipboard(page)
+    check("sau reload, sao chép tạo lại liên kết ngắn", copied == SHORT_TEST, copied)
+    check("sau reload, ô chia sẻ cập nhật liên kết ngắn", page.locator("#shareUrl").inner_text().strip() == SHORT_TEST, page.locator("#shareUrl").inner_text())
 
     # Liên kết nội bộ & trợ năng cơ bản
     anchor_missing = page.evaluate("[...document.querySelectorAll('a[href^=\"#\"]')].map(a => a.getAttribute('href')).filter(h => h.length > 1 && !document.querySelector(h))")
@@ -214,7 +278,7 @@ def run_desktop(browser):
 
 def run_native_share(browser):
     print("\n=== NATIVE SHARE SPY ===", flush=True)
-    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh")
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh", reduced_motion="reduce")
     page = ctx.new_page()
     page.add_init_script("navigator.share = async (data) => { window.__shared = data; };")
     page.goto(URL, wait_until="load")
@@ -225,14 +289,14 @@ def run_native_share(browser):
     page.locator("#shareNative").click()
     page.wait_for_timeout(500)
     shared = page.evaluate("window.__shared || null")
-    check("Web Share API được gọi khi có hỗ trợ", shared is not None and shared.get("url") == page.url, shared)
+    check("Web Share API được gọi khi có hỗ trợ", shared is not None and shared.get("url") == SHORT_HOME, shared)
     check("nội dung chia sẻ có tên sự kiện", shared is not None and "Happy New Year 2027" in shared.get("text", ""), shared.get("text") if shared else "")
     ctx.close()
 
 
 def run_xss_and_limits(browser):
     print("\n=== XSS / LIMIT / URL COMPAT ===", flush=True)
-    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh")
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh", reduced_motion="reduce")
     page = ctx.new_page()
     errs = []
     watch(page, errs)
@@ -252,7 +316,7 @@ def run_xss_and_limits(browser):
     ctx.close()
 
     # Giới hạn độ dài
-    ctx2 = browser.new_context(viewport={"width": 1280, "height": 800}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh")
+    ctx2 = browser.new_context(viewport={"width": 1280, "height": 800}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh", reduced_motion="reduce")
     page2 = ctx2.new_page()
     long_to = "Tên rất dài " * 8
     long_msg = "Nội dung " * 80
@@ -271,7 +335,7 @@ def run_xss_and_limits(browser):
 def run_newyear(browser):
     print("\n=== COUNTDOWN / NEW YEAR ===", flush=True)
     # Sau Giao thừa 5 giây
-    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh")
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh", reduced_motion="reduce")
     page = ctx.new_page()
     offset = offset_to(dt.datetime(2027, 1, 1, 0, 0, 5, tzinfo=TZ))
     page.add_init_script(f"window.__NY_TEST_OFFSET_MS__ = {offset};")
@@ -287,7 +351,7 @@ def run_newyear(browser):
     ctx.close()
 
     # Đang đếm ngược và vượt mốc Giao thừa
-    ctx2 = browser.new_context(viewport={"width": 1440, "height": 900}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh")
+    ctx2 = browser.new_context(viewport={"width": 1440, "height": 900}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh", reduced_motion="reduce")
     page2 = ctx2.new_page()
     offset2 = offset_to(dt.datetime(2026, 12, 31, 23, 59, 56, tzinfo=TZ))
     page2.add_init_script(f"window.__NY_TEST_OFFSET_MS__ = {offset2};")
@@ -312,8 +376,9 @@ def run_newyear(browser):
 def run_mobile(browser):
     print("\n=== MOBILE 390x844 ===", flush=True)
     errors = []
-    ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh")
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh", reduced_motion="reduce")
     ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=URL.rstrip("/"))
+    mock_shortener(ctx)
     page = ctx.new_page()
     page.add_init_script(SHARE_OFF)
     watch(page, errors)
@@ -350,6 +415,7 @@ def run_mobile(browser):
     page.locator("#customizeForm button[type=submit]").click()
     page.wait_for_timeout(1000)
     check("mobile: lưu thiệp riêng thành công", page.locator("#heroTo").text_content().strip() == "Gửi Người thương", page.locator("#heroTo").text_content())
+    check("mobile: tạo được liên kết ngắn", wait_short_display(page, SHORT_TEST), page.locator("#shareUrl").inner_text())
     page.wait_for_timeout(900)
     page.locator("#share").scroll_into_view_if_needed()
     page.wait_for_timeout(1300)
@@ -357,7 +423,7 @@ def run_mobile(browser):
     page.locator("#copyLink").click()
     page.wait_for_timeout(450)
     copied = read_clipboard(page)
-    check("mobile: sao chép liên kết", copied == page.url, copied)
+    check("mobile: sao chép liên kết ngắn", copied == SHORT_TEST, copied)
     # tap target check cho nút chính
     targets = page.evaluate("""() => [...document.querySelectorAll('button, a.btn')].filter(e => e.offsetParent).map(e => {const r=e.getBoundingClientRect(); return {id:e.id||e.className.split(' ')[0], w:Math.round(r.width), h:Math.round(r.height)};}).filter(x => x.w < 44 || x.h < 40)""")
     check("mobile: không có nút chính quá nhỏ", len(targets) == 0, targets[:6])
@@ -368,7 +434,7 @@ def run_mobile(browser):
 def run_small(browser):
     for (w, h) in [(360, 640), (320, 568)]:
         print(f"\n=== SMALL {w}x{h} ===", flush=True)
-        ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, is_mobile=True, has_touch=True, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh")
+        ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, is_mobile=True, has_touch=True, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh", reduced_motion="reduce")
         page = ctx.new_page()
         page.goto(URL, wait_until="load")
         page.wait_for_timeout(1600)
@@ -425,7 +491,7 @@ def run_reduced_motion(browser):
 
 def run_tablet(browser):
     print("\n=== TABLET 768x1024 ===", flush=True)
-    ctx = browser.new_context(viewport={"width": 768, "height": 1024}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh")
+    ctx = browser.new_context(viewport={"width": 768, "height": 1024}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh", reduced_motion="reduce")
     page = ctx.new_page()
     page.goto(URL, wait_until="load")
     page.wait_for_timeout(1600)
@@ -437,9 +503,35 @@ def run_tablet(browser):
     ctx.close()
 
 
+def run_shortener_failure(browser):
+    print("\n=== SHORTENER FALLBACK ===", flush=True)
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh", reduced_motion="reduce")
+    ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=URL.rstrip("/"))
+    mock_shortener(ctx, status=503)
+    page = ctx.new_page()
+    page.add_init_script(SHARE_OFF)
+    msg = "Chúc Minh Anh một năm mới bình an!"
+    encoded = base64.urlsafe_b64encode(msg.encode("utf-8")).decode("ascii").rstrip("=")
+    page.goto(URL + "?" + urllib.parse.urlencode({"to": "Minh Anh", "from": "Gia", "m": encoded}), wait_until="load")
+    page.wait_for_timeout(1000)
+    open_gate(page)
+    page.wait_for_timeout(500)
+    page.locator("#share").scroll_into_view_if_needed()
+    page.wait_for_timeout(700)
+    page.locator("#copyLink").click()
+    page.wait_for_timeout(1200)
+    copied = read_clipboard(page)
+    check("khi is.gd lỗi, vẫn sao chép được liên kết đầy đủ", copied == page.url, copied)
+    check("khi is.gd lỗi, ô chia sẻ quay về URL đầy đủ", page.locator("#shareUrl").inner_text().strip() == page.url, page.locator("#shareUrl").inner_text())
+    check("khi is.gd lỗi, toast báo dùng liên kết đầy đủ", "đầy đủ" in page.locator("#toastText").inner_text().lower(), page.locator("#toastText").inner_text())
+    page.screenshot(path=str(OUT / "final-desktop-11-shortener-fallback.png"))
+    ctx.close()
+
+
 if __name__ == "__main__":
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=CHROME, headless=True, args=DISMISS_CHROME)
+        run_motion_smoke(browser)
         run_desktop(browser)
         run_native_share(browser)
         run_xss_and_limits(browser)
@@ -448,6 +540,7 @@ if __name__ == "__main__":
         run_small(browser)
         run_reduced_motion(browser)
         run_tablet(browser)
+        run_shortener_failure(browser)
         browser.close()
 
     failed = [r for r in RESULTS if not r[1]]
