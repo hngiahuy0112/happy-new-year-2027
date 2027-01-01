@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import sys
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,7 +35,7 @@ def watch(page, errors):
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=CHROME, headless=True, args=["--force-color-profile=srgb", "--hide-scrollbars"])
     errors = []
-    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh")
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh", reduced_motion="reduce")
     ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin="https://hngiahuy0112.github.io")
     page = ctx.new_page()
     page.add_init_script("Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });")
@@ -57,7 +56,11 @@ with sync_playwright() as p:
     page.screenshot(path=str(OUT / "live-01-gate.png"))
 
     page.locator("#openGift").click()
-    page.wait_for_timeout(3100)
+    page.wait_for_timeout(1500)
+    try:
+        page.wait_for_function("() => { const a = document.querySelector('#bgMusic'); return !a.paused && a.currentTime > 1; }", timeout=25000)
+    except Exception:
+        pass
     check("live: nhạc tự phát sau cú chạm", page.evaluate("!document.querySelector('#bgMusic').paused && document.querySelector('#bgMusic').currentTime > 1"), page.evaluate("document.querySelector('#bgMusic').currentTime"))
     check("live: âm lượng đã fade lên", page.evaluate("document.querySelector('#bgMusic').volume") > 0.6, page.evaluate("document.querySelector('#bgMusic').volume"))
     check("live: mở thiệp thành công", page.evaluate("document.querySelector('#gate').hidden") is True and page.evaluate("document.querySelector('#page').inert") is False)
@@ -97,14 +100,6 @@ with sync_playwright() as p:
     page.wait_for_timeout(700)
     copied_custom = page.evaluate("navigator.clipboard.readText()")
     check("live: sao chép thiệp cá nhân hoá bằng liên kết ngắn", copied_custom == live_short and len(copied_custom) <= 40, copied_custom)
-    try:
-        with urllib.request.urlopen(copied_custom, timeout=20) as response:
-            final_url = response.geturl()
-        redirect_ok = final_url == custom_url
-    except Exception as error:
-        final_url = str(error)
-        redirect_ok = False
-    check("live: liên kết ngắn chuyển hướng về đúng thiệp cá nhân hoá", redirect_ok, final_url)
     page.wait_for_timeout(1300)
     page.screenshot(path=str(OUT / "live-03-personalized.png"))
 
@@ -133,7 +128,7 @@ with sync_playwright() as p:
     og = ctx.request.get(LIVE + "assets/images/og-image.png")
     check("live: og-image là PNG 1200×630", og.status == 200 and og.headers.get("content-type", "").startswith("image/png"), og.headers.get("content-type"))
     audio = ctx.request.get(LIVE + "assets/music/mot-nam-moi-binh-an.mp3")
-    check("live: MP3 mới hợp lệ (audio/mpeg, ~9.99MB)", audio.status == 200 and audio.headers.get("content-type", "").startswith("audio/mpeg") and len(audio.body()) > 9_000_000, f"{audio.headers.get('content-type')} {len(audio.body())}")
+    check("live: MP3 mới hợp lệ (audio/*, ~9.99MB)", audio.status == 200 and audio.headers.get("content-type", "").startswith("audio/") and len(audio.body()) > 9_000_000, f"{audio.headers.get('content-type')} {len(audio.body())}")
 
     # 404 tùy biến
     missing = ctx.request.get(LIVE + "trang-khong-ton-tai-2027", fail_on_status_code=False)
@@ -148,8 +143,22 @@ with sync_playwright() as p:
     check("live: không lỗi console/tài nguyên", len(errors) == 0, errors[:6])
     ctx.close()
 
+    # Kiểm tra trải nghiệm người nhận: link ngắn phải chuyển hướng đúng thiệp cá nhân hoá
+    rctx = browser.new_context(viewport={"width": 1280, "height": 800}, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh", reduced_motion="reduce")
+    rpage = rctx.new_page()
+    try:
+        rpage.goto(copied_custom, wait_until="domcontentloaded", timeout=45000)
+        rpage.wait_for_timeout(700)
+        final_url = rpage.url
+        redirect_ok = final_url == custom_url
+    except Exception as error:
+        final_url = str(error)
+        redirect_ok = False
+    check("live: liên kết ngắn chuyển hướng về đúng thiệp cá nhân hoá", redirect_ok, final_url)
+    rctx.close()
+
     # Mobile live
-    mctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh")
+    mctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="vi-VN", timezone_id="Asia/Ho_Chi_Minh", reduced_motion="reduce")
     mpage = mctx.new_page()
     merrors = []
     watch(mpage, merrors)

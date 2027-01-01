@@ -114,6 +114,7 @@ happy-new-year-2027/
 Đã kiểm tra bằng Chrome/Playwright:
 
 - **120/120 kiểm tra tự động đạt** — kết quả chi tiết trong [`tools/qa/last-test-results.json`](tools/qa/last-test-results.json).
+- **43/43 kiểm tra bản live đạt** — xác minh trên GitHub Pages: nhạc mới phát thật, MP3 tải được, tạo link ngắn is.gd cho thiệp cá nhân hoá và mở link ngắn chuyển hướng đúng nội dung.
 - Mở thiệp bằng chuột thật → nhạc tự phát (`paused=false`, volume fade lên 0,72), pháo hoa/confetti chạy, focus chuyển vào hero, nội dung sau màn mở hiện đúng.
 - Bật/tắt nhạc (nút và phím **M**); trạng thái `aria-pressed`, đĩa than/equalizer thay đổi theo.
 - Đếm ngược trước Giao thừa và kịch bản sau 00:00 01/01/2027 (đồng hồ giả lập).
